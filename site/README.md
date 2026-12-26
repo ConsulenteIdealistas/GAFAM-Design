@@ -17,15 +17,17 @@ python3 -m http.server 8000   # from this folder
 Two full themes, switchable on the page, persisted in localStorage
 (`bm-theme`), content identical:
 
-- **gafam** (default): bg `#f8f9fa`, accent `#0b57d0`, sticky
+- **apple** (default when no theme is saved): bg `#f5f5f7`, accent
+  `#0066cc`, floating glass toolbar + glass control pills (Liquid
+  Glass functional layer only — see Effects in `../REPORT.md` §8),
+  scroll reveal and hover/press card effects, large title 34px,
+  cards radius 18px hairline (standard material, no glass),
+  segmented-control category selector, vibrancy-style text tiers
+  (`--ink` / `--ink2` / `--ink3`).
+- **gafam**: bg `#f8f9fa`, accent `#0b57d0`, sticky
   translucent top bar, title 34px, pill search 52px, cards radius
   16px with Material elevation shadow, images 16:9, tonal category
   chips, section headings 24px with blue marker, body 17px.
-- **apple**: bg `#f5f5f7`, accent `#0066cc`, translucent header with
-  backdrop blur (Liquid Glass functional layer — see Effects in
-  `../REPORT.md`), large title 34px, cards radius 18px hairline no
-  shadow, segmented-control category selector, vibrancy-style text
-  tiers (`--ink` / `--ink2` / `--ink3`).
 
 Theme = token overrides + component variants via
 `[data-theme="apple"]` on `<html>`; shared component CSS uses

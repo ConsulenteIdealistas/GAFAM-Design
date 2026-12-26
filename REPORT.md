@@ -42,11 +42,16 @@ checked with the contrast manifest `site/contrast_pairs.json`
 
 | Check | File | total | checked | unchecked | Floor | Reflex | verdict |
 |---|---|---|---|---|---|---|---|
-| Python | site/themes/gafam.css | 250 | 250 | 0 | 0 | 0 | PASS |
-| Python | site/themes/apple.css | 243 | 243 | 0 | 0 | 0 | PASS |
-| Python | site/assets/style.css (both themes in one file) | 272 | 272 | 0 | 0 | 0 | PASS |
-| TypeScript | site/themes/gafam.css | 250 | 250 | 0 | 0 | 0 | PASS |
-| TypeScript | site/themes/apple.css | 243 | 243 | 0 | 0 | 0 | PASS |
+| Python | site/themes/gafam.css | 290 | 290 | 0 | 0 | 0 | PASS |
+| Python | site/themes/apple.css | 289 | 289 | 0 | 0 | 0 | PASS |
+| Python | site/assets/style.css (both themes in one file) | 318 | 318 | 0 | 0 | 0 | PASS |
+| TypeScript | site/themes/gafam.css | 290 | 290 | 0 | 0 | 0 | PASS |
+| TypeScript | site/themes/apple.css | 289 | 289 | 0 | 0 | 0 | PASS |
+| TypeScript | site/assets/style.css (both themes in one file) | 318 | 318 | 0 | 0 | 0 | PASS |
+
+(Updated 2026-12-27 for the §8 apple effects remake: totals grew
+from 250/243/272 because the effects layer adds declarations; both
+verifiers still agree exactly, Floor 0 / Reflex 0, unchecked=0.)
 
 Python and TypeScript verifiers agree exactly on both themes.
 All 15 declared contrast pairs pass WCAG ≥4.5:1 (labelled WCAG, not
@@ -62,8 +67,10 @@ avoiding.)
 ## 4. Margin system
 
 - Literal scan of `site/assets/style.css` outside the GENERATED
-  block: margin/padding/gap declarations **total=37 checked=37
+  block: margin/padding/gap declarations **total=42 checked=42
   unchecked=0 violations=0** — every value goes through a variable.
+  (Was 37 before the §8 remake; the 5 new declarations are the
+  floating toolbar's margin/padding, all `var(--...)`.)
 - `set_layout.py --page-margin 32`: exit 0, `layout_tokens.json`
   updated and the CSS block regenerated (`--page-margin:32px`).
 - Negative controls: `--page-margin 13` → exit 1, REJECTED, nothing
@@ -121,7 +128,43 @@ pages in this pass; Cloudscape / Astryx / Carbon / Atlassian / Ant
 effects guidance was not extracted in this pass (see
 `canon/EFFECTS.md`).
 
-## 8. Not run / blocked
+## 8. Apple effects remake (2026-12-27)
+
+Yasutaka's call: the §7 apple theme still read as plain (地味); the
+instruction was to actually reproduce Apple's effects, as a visible
+remake (not normalisation), in TypeScript. Declared visible targets
+were set before building; each is listed with its canon basis.
+**Every numeric value in this section is `[judgment: web
+translation]`** — Apple publishes no numeric blur, shadow, spring or
+vibrancy-opacity values (NOT_FOUND in `canon/EFFECTS.md`, unchanged).
+
+| # | Visible change (apple theme only; gafam untouched) | Canon basis | Web translation values `[judgment: web translation]` |
+|---|---|---|---|
+| 1 | Floating glass toolbar: the header is now a detached pill (offset from the top and page edges, full hairline border, pill radius, specular top edge via an inset highlight, soft shadow), floating over the grouped-grey content | HIG Materials — Liquid Glass forms a distinct functional layer floating above the content layer; use sparingly, most important functional elements only | top offset 12px; `--glass` rgba(251,251,253,0.72) + `backdrop-filter: blur(20px) saturate(180%)`; border-radius 999px; `--shadow-glass`: inset 0 1px 0 rgba(255,255,255,0.65), 0 12px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06) |
+| 1b | Toolbar condenses on scroll (TS keeps adding `.scrolled`): vertical padding tightens 12px→8px, the subtitle hides, the shadow strengthens | HIG Materials — scroll edge effect (blur/opacity at the scroll edge for legibility) | `--shadow-glass-scrolled`: inset highlight as above, 0 16px 40px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.08) |
+| 2 | Controls sit ON glass: search row becomes a second glass pill; category segmented track becomes glass; theme-switch track and margin input become translucent fills on the toolbar glass. Text on glass uses vibrancy tiers by meaning | HIG Materials — vibrancy label/fill levels chosen by semantic meaning, not by imparted colour | `--fill2` rgba(120,120,128,0.12) (search field / switch track), `--glass-fill` rgba(255,255,255,0.55) (margin input); label `--ink` #1d1d1f, secondaryLabel `--ink2` #6e6e73 (solid, WCAG pair-verified ≥4.5:1), tertiary `--ink3` stays decorative-only (initial tiles) |
+| 3 | Scroll reveal: cards fade/slide in with a stagger as they enter the viewport (TS `IntersectionObserver` in `src/app.ts`, compiled to `assets/app.js`); under `prefers-reduced-motion` the slide is removed and the reveal is a plain fade | HIG Motion — brief, purposeful motion; fades when movement communicates nothing; Reduce Motion tightening (partial in canon) | threshold 0.12; stagger 40ms steps (batch of 8, delay cleared after reveal); duration 400ms (on the canon motion set); easing `cubic-bezier(0.34, 1.3, 0.4, 1)` (`--ease-spring`, slight overshoot = spring-like); rise distance 16px. No-JS: no initial hidden state, all cards visible |
+| 4 | Card interaction: hover lift with shadow growth, photo zoom clipped by the thumbnail frame, press-down feedback on active | HIG Motion — realistic, brief feedback. Cards remain **standard material**: opaque, hairline, **no glass / no backdrop-filter on content** (HIG prohibition kept) | hover translateY(-4px) + `--shadow-lift` 0 12px 32px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08) (rest shadow stays `none`); photo scale(1.06); active translateY(-2px) scale(0.99); easing `--ease-spring`, duration `--dur` 250ms |
+| 5 | Section headings: **left as-is, deliberately.** A sticky-under-glass heading treatment would put Liquid Glass in the content layer, which HIG prohibits; not forced | HIG Materials — don't use Liquid Glass in the content layer | — |
+| 6 | Apple is now the default theme when no saved preference exists (a saved `bm-theme` still wins; gafam unchanged and still switchable). The static HTML default (`tools/build_index.py` → `index.html`) matches, so first paint is apple too | Yasutaka's instruction for this remake | — |
+
+Verification for this round (actual runs, 2026-12-27): both
+verifiers PASS with identical numbers — gafam total=290, apple
+total=289, style.css total=318, all checked, unchecked=0, Floor 0 /
+Reflex 0 (§3 table); the 15-pair WCAG manifest passes as part of
+those totals (labelled WCAG, not APCA). Margin literal scan:
+total=42 checked=42 violations=0 (§4). `set_layout.py` re-checked:
+`--page-margin 13` → exit 1, files byte-identical; `32` applies,
+restored to 24 (the restore regenerated the GENERATED block in
+set_layout.py's own one-variable-per-line format — values unchanged:
+24/16/32/16/16/8/16). Content parity re-counted after regenerating
+`index.html`: 123 cards / 9 sections / 99 `<img>`, marble-only link.
+`assets/app.js` is the unedited `tsc` output of `src/app.ts`
+(TypeScript 5.9.3, local install). No screenshot: still no
+Chromium/Playwright in this environment (§9) — visible-change
+targets were verified against the CSS/TS source, not a render.
+
+## 9. Not run / blocked
 
 - No browser screenshot: this environment has no Chromium/Playwright
   (same limitation as the earlier redesign work). The site was

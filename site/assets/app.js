@@ -26,7 +26,8 @@ function applyTheme(theme) {
     });
 }
 const savedTheme = storageGet(THEME_KEY);
-applyTheme(savedTheme === "apple" ? "apple" : "gafam");
+/* Default (no saved preference) is apple; a saved preference wins. */
+applyTheme(savedTheme === "gafam" ? "gafam" : "apple");
 document.querySelectorAll(".themeswitch button[data-theme-name]").forEach((b) => {
     b.addEventListener("click", () => {
         const t = b.dataset["themeName"];
@@ -113,6 +114,30 @@ document.querySelectorAll(".chip[data-track]").forEach((ch) => {
 });
 if (cards.length)
     applyFilter();
+/* ---- scroll reveal: cards fade/slide in with a slight stagger as
+        they enter the viewport (apple theme CSS only; the initial
+        hidden state exists only while body.reveal-on is set here, so
+        no-JS still shows every card). The stagger delay is cleared
+        after the reveal so hover transitions are not delayed.
+        prefers-reduced-motion: the CSS turns this into a plain fade. */
+if ("IntersectionObserver" in window) {
+    document.body.classList.add("reveal-on");
+    let revealBatch = 0;
+    const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+            if (!e.isIntersecting)
+                continue;
+            const el = e.target;
+            const delay = (revealBatch % 8) * 40;
+            revealBatch += 1;
+            el.style.setProperty("--reveal-delay", `${delay}ms`);
+            el.classList.add("revealed");
+            io.unobserve(el);
+            window.setTimeout(() => { el.style.removeProperty("--reveal-delay"); }, 1200);
+        }
+    }, { threshold: 0.12 });
+    cards.forEach((c) => { io.observe(c); });
+}
 /* ---- photo fallback: a failed photo becomes an initial-letter tile
         (the material name is still shown as text on the card). */
 document.querySelectorAll(".thumb img").forEach((img) => {
