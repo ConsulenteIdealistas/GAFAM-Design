@@ -5,6 +5,11 @@ Design (2026-12-27, from scratch — see ../REPORT.md §10): editorial
 photo index. Structure: floating glass toolbar / display-type hero /
 glass category nav / per-category FEATURE panel (first item, split
 photo + side title) / standard entries as numbered index rows.
+Glow layer (2026-12-27): hero aurora + gradient display type, and
+the FIRST feature panel only is wrapped in .glow-shell/.glow-wrap
+(rotating conic ring). Asset URLs carry a ?v= cache-bust version —
+bump GLOW_V when style.css/app.js change so browsers drop the old
+cached copy instead of painting over it.
 Content is data only: items keep their live-site order, categories
 appear in first-seen order, no item-page links are invented (only
 items whose `link` is non-null in items.json — the verified marble
@@ -51,7 +56,7 @@ for ci, c in enumerate(cats):
         n += 1
         idx = f"{n:03d}"
         if j == 0:
-            parts.append(
+            feat = (
                 f'<article class="card feature" data-name="{esc(it["name"])}" data-track="{esc(c)}">'
                 + thumb(it, "thumb feature-media")
                 + '<div class="feature-body">'
@@ -61,6 +66,9 @@ for ci, c in enumerate(cats):
                 + f'<span class="meta">{esc(c)} ／ 論文 {it["papers"]} 件</span>'
                 + go(it) + "</div></article>"
             )
+            if ci == 0:
+                feat = f'<div class="glow-shell"><div class="glow-wrap">{feat}</div></div>'
+            parts.append(feat)
         else:
             parts.append(
                 f'<article class="card entry" data-name="{esc(it["name"])}" data-track="{esc(c)}">'
@@ -84,7 +92,7 @@ doc = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>素材個別ページ 索引 — GAFAM Design worked example</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261227-glow1">
 <link rel="stylesheet" href="assets/fonts.css">
 </head>
 <body>
@@ -108,6 +116,7 @@ doc = f"""<!DOCTYPE html>
 </header>
 <main>
  <div class="hero">
+  <div class="hero-aurora" aria-hidden="true"></div>
   <p class="eyebrow">Blender Materials — Index</p>
   <h1 class="display">素材個別ページ<br>索引</h1>
   <p class="lede">写真（出典は各ページに明記）＋個別統計（R/robustbase）＋論文へのリンク。ページはデータから自動生成される（tools/build_index.py）。</p>
@@ -126,7 +135,7 @@ doc = f"""<!DOCTYPE html>
  {"".join(sections)}
 </main>
 <footer>出典: 各素材ページに明記。デザイン: assets/style.css（正本 ../canon/）／ 挙動: assets/app.js（型付きソース src/app.ts）。テーマ（GAFAM / Apple）とページ余白はこのブラウザに保存される。</footer>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=20261227-glow1"></script>
 </body>
 </html>
 """

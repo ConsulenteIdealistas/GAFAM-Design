@@ -39,7 +39,9 @@
  --shadow-glass-scrolled:0 4px 8px rgba(60,64,67,0.3), 0 8px 16px rgba(60,64,67,0.15);
  --shadow-lift:0 8px 16px rgba(60,64,67,0.25), 0 4px 8px rgba(60,64,67,0.15);
  --glass-fill:#ffffff; --fill2:#eef1f4;
- --radius-card:16px; --radius-sm:8px; --radius-feature:20px;
+ --glow-1:#22d3ee; --glow-2:#a78bfa; --glow-3:#fb7185; --glow-4:#fbbf24; --aurora-op:0.5; --glow-op:0.45;
+ --dur-spin:6000ms; --dur-aurora:12000ms; --dur-slide:8000ms;
+ --radius-card:16px; --radius-sm:8px; --radius-feature:20px; --radius-glow:22px;
  --fs-body:17px; --fs-display:54px; --fs-feature:32px; --fs-title:34px; --fs-heading:24px; --fs-card:17px; --fs-sub:14px; --fs-meta:13px; --fs-chip:14px;
  --dur:165ms; --ease:cubic-bezier(0.2, 0, 0, 1); --ease-spring:cubic-bezier(0.2, 0, 0, 1);
 }
@@ -55,6 +57,8 @@
  --shadow-head:0 12px 32px rgba(0,0,0,0.45);
  --shadow-seg:0 1px 3px rgba(0,0,0,0.4);
  --glass-fill:rgba(255,255,255,0.08); --fill2:rgba(255,255,255,0.08);
+ --glow-1:#22d3ee; --glow-2:#a78bfa; --glow-3:#fb7185; --glow-4:#fbbf24; --aurora-op:0.8; --glow-op:0.6;
+ --dur-spin:6000ms; --dur-aurora:12000ms; --dur-slide:8000ms; --radius-glow:30px;
  --shadow-glass:inset 0 1px 0 rgba(255,255,255,0.14), 0 12px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.35);
  --shadow-glass-scrolled:inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 40px rgba(0,0,0,0.55), 0 4px 12px rgba(0,0,0,0.4);
  --shadow-lift:0 16px 40px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.35);
@@ -103,9 +107,34 @@ main{max-width:1080px;margin-inline:auto;padding:var(--space-48) var(--page-marg
 /* Hero — editorial title block: display type, generous whitespace,
    data stats. No card grid above the fold; the first thing after
    the hero is the glass category nav and the first feature panel. */
-.hero{padding:var(--space-48) var(--space-0) var(--space-48)}
+.hero{position:relative;isolation:isolate;padding:var(--space-48) var(--space-0) var(--space-48)}
+/* Glow layer (2026-12-27) — performance budget first, per the
+   owner's warning that stacked repaint layers crash mobile Safari:
+   (1) NO filter:blur on anything animated — the aurora is four
+   radial-gradients (already soft, rasterised once and cached as a
+   layer) and moves by transform only (compositor, no repaint);
+   (2) the rotating conic ring is an oversized pseudo-element
+   rotating by transform inside an overflow:hidden wrapper, again
+   transform-only — animating a @property angle would repaint the
+   gradient every frame; (3) the one blurred layer (feature glow,
+   below) is STATIC, painted once; (4) app.ts pauses every glow
+   animation while its element is off-screen (IntersectionObserver
+   adds .glow-paused), and prefers-reduced-motion stops them all.
+   Ambient durations live in the --dur-spin/--dur-aurora/--dur-slide
+   tokens like every other duration here (--dur): the consensus
+   motion set covers interaction durations only and publishes no
+   ambient-loop scale (NOT_FOUND), so these values are [judgment]. */
+.hero-aurora{position:absolute;inset:var(--space-0);z-index:-1;pointer-events:none;opacity:var(--aurora-op);background:radial-gradient(320px 320px at 12% 20%,var(--glow-1),transparent 70%),radial-gradient(300px 300px at 48% 8%,var(--glow-2),transparent 70%),radial-gradient(260px 260px at 78% 24%,var(--glow-3),transparent 70%),radial-gradient(200px 200px at 62% 62%,var(--glow-4),transparent 70%);animation:aurora-drift var(--dur-aurora) ease-in-out infinite alternate;will-change:transform}
+@keyframes aurora-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(var(--space-16),var(--space-8),0) scale(1.06)}}
 .eyebrow{color:var(--acc);font-size:var(--fs-meta);font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin:var(--space-0) var(--space-0) var(--space-16)}
 .display{font-family:var(--font-display);font-size:var(--fs-display);line-height:1.2;letter-spacing:0.03em;font-weight:700;font-feature-settings:"palt";margin:var(--space-0)}
+/* Gradient-clipped display type — apple (dark) theme only: the four
+   glow colours on the light gafam background cannot hold large-text
+   contrast (amber on #f8f9fa), so gafam keeps the ink token. The
+   animation moves background-position on the headline only (a small
+   paint area), never a full-page layer. */
+:root[data-theme="apple"] .display{background:linear-gradient(90deg,var(--glow-1),var(--glow-2),var(--glow-3),var(--glow-4),var(--glow-1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:display-slide var(--dur-slide) linear infinite}
+@keyframes display-slide{to{background-position:300% 0}}
 .lede{color:var(--ink2);font-size:var(--fs-body);line-height:1.8;max-width:36em;margin:var(--space-32) var(--space-0) var(--space-0)}
 .stats{display:flex;flex-wrap:wrap;gap:var(--space-32);margin:var(--space-32) var(--space-0) var(--space-0);padding:var(--space-0)}
 .stat{display:flex;flex-direction:column;gap:var(--space-2)}
@@ -159,6 +188,21 @@ h2 .count{font-weight:400;color:var(--ink2);font-size:var(--fs-meta)}
    verified, so the title sits on the surface token where the WCAG
    pairs hold). */
 .feature{display:grid;grid-template-columns:7fr 5fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-feature);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease-spring)}
+/* Glow ring — FIRST feature panel only (build_index.py wraps it).
+   .glow-shell carries the static blurred halo (painted once,
+   cached; never animated). .glow-wrap clips the rotating conic
+   layer to a 2px ring: the pseudo-element is oversized and rotates
+   by transform only, so the gradient itself is rasterised once and
+   composited, not repainted per frame. The panel body stays the
+   opaque surface token — glow lives on the frame, not the content
+   layer. Filter/search hides the shell with the card (app.ts). */
+.glow-shell{position:relative;isolation:isolate}
+.glow-shell::after{content:"";position:absolute;inset:calc(-1 * var(--space-8));z-index:-1;border-radius:var(--radius-feature);background:conic-gradient(var(--glow-1),var(--glow-2),var(--glow-3),var(--glow-4),var(--glow-1));filter:blur(20px);opacity:var(--glow-op)}
+.glow-wrap{position:relative;overflow:hidden;border-radius:var(--radius-glow);padding:var(--space-2)}
+.glow-wrap::before{content:"";position:absolute;inset:-60%;background:conic-gradient(var(--glow-1),var(--glow-2),var(--glow-3),var(--glow-4),var(--glow-1));animation:glow-spin var(--dur-spin) linear infinite;will-change:transform}
+@keyframes glow-spin{to{transform:rotate(360deg)}}
+.glow-wrap .feature{position:relative;border-color:transparent}
+.glow-paused,.glow-paused::before,.glow-paused::after{animation-play-state:paused}
 .feature-media{aspect-ratio:16/10;background:var(--surface2)}
 .feature-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur) var(--ease-spring)}
 .feature-body{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-24);justify-content:center}
@@ -209,6 +253,7 @@ footer{max-width:1080px;margin-inline:auto;padding:var(--space-16) var(--page-ma
 /* HIG Motion: under Reduce Motion, replace movement with fades and
    drop transforms (canon EFFECTS.md, Apple motion — partial). */
 @media (prefers-reduced-motion: reduce){
+ .hero-aurora,.glow-wrap::before,:root[data-theme="apple"] .display{animation:none}
  .card{transition-property:opacity}
  .card:hover{transform:none}
  .card:hover .thumb img,.card:hover .feature-media img{transform:none}

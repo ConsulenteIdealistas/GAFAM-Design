@@ -89,6 +89,9 @@ function applyFilter() {
         const name = (c.dataset["name"] ?? "").toLowerCase();
         const show = okTrack && (!word || name.includes(word));
         c.hidden = !show;
+        const shell = c.closest(".glow-shell");
+        if (shell)
+            shell.hidden = !show;
         if (show)
             hits += 1;
         const sec = c.closest("[data-section]");
@@ -137,6 +140,19 @@ if ("IntersectionObserver" in window) {
         }
     }, { threshold: 0.12 });
     cards.forEach((c) => { io.observe(c); });
+}
+/* ---- glow animation budget: the aurora, the rotating conic ring
+        and the gradient headline animate only while on screen.
+        Off-screen they get .glow-paused (animation-play-state:
+        paused), so the compositor is not repainting glow layers
+        for content nobody is looking at. */
+if ("IntersectionObserver" in window) {
+    const glowIo = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+            e.target.classList.toggle("glow-paused", !e.isIntersecting);
+        }
+    }, { threshold: 0.02 });
+    document.querySelectorAll(".hero-aurora, .glow-wrap, .display").forEach((el) => { glowIo.observe(el); });
 }
 /* ---- photo fallback: a failed photo becomes an initial-letter tile
         (the material name is still shown as text on the card). */
