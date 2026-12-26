@@ -40,6 +40,14 @@ Theme = token overrides + component variants via
 `[data-theme="apple"]` on `<html>`; shared component CSS uses
 variables only.
 
+Fonts (2026-12-27, `../REPORT.md` §11): self-hosted OFL faces —
+Noto Serif JP 700 (display, apple theme) and Noto Sans JP
+400/600/700 (body/UI), subsetted by `tools/build_fonts.py` to the
+characters the page renders, licence texts in `assets/fonts/`.
+The glass toolbar/nav also carry an SVG-refraction enhancement
+(Chromium-only, `@supports`-gated, plain blur fallback) and a
+`prefers-reduced-transparency` opaque fallback.
+
 ## Margin system
 
 `assets/layout_tokens.json` is the single source of truth. All
@@ -61,6 +69,7 @@ default 24).
 ```sh
 python3 tools/build_index.py     # items.json -> index.html
 python3 tools/build_themes.py    # assets/style.css -> themes/*.css
+python3 tools/build_fonts.py     # Fontsource -> assets/fonts/ + assets/fonts.css (network)
 # app.js is the tsc output of src/app.ts:
 ../tools/design-check-ts/node_modules/.bin/tsc -p tsconfig.json
 cp build-ts/app.js assets/app.js
