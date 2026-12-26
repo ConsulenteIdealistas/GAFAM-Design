@@ -43,12 +43,12 @@ composite pairs):
 
 | Check | File | total | checked | unchecked | Floor | Reflex | verdict |
 |---|---|---|---|---|---|---|---|
-| Python | site/themes/gafam.css | 386 | 386 | 0 | 0 | 0 | PASS |
-| Python | site/themes/apple.css | 386 | 386 | 0 | 0 | 0 | PASS |
-| Python | site/assets/style.css (both themes in one file) | 429 | 429 | 0 | 0 | 0 | PASS |
-| TypeScript | site/themes/gafam.css | 386 | 386 | 0 | 0 | 0 | PASS |
-| TypeScript | site/themes/apple.css | 386 | 386 | 0 | 0 | 0 | PASS |
-| TypeScript | site/assets/style.css (both themes in one file) | 429 | 429 | 0 | 0 | 0 | PASS |
+| Python | site/themes/gafam.css | 388 | 388 | 0 | 0 | 0 | PASS |
+| Python | site/themes/apple.css | 388 | 388 | 0 | 0 | 0 | PASS |
+| Python | site/assets/style.css (both themes in one file) | 431 | 431 | 0 | 0 | 0 | PASS |
+| TypeScript | site/themes/gafam.css | 388 | 388 | 0 | 0 | 0 | PASS |
+| TypeScript | site/themes/apple.css | 388 | 388 | 0 | 0 | 0 | PASS |
+| TypeScript | site/assets/style.css (both themes in one file) | 431 | 431 | 0 | 0 | 0 | PASS |
 
 (Updated 2026-12-27 for the §10 from-scratch redesign: totals grew
 from 290/289/318 because the new composition adds declarations;
@@ -56,7 +56,8 @@ both verifiers still agree exactly, Floor 0 / Reflex 0,
 unchecked=0. Updated again for §11: totals 381/381/423 and the
 manifest grew to 22 pairs; `assets/fonts.css` has since joined
 the checked set at total=1230, PASS — see §11; that fonts.css figure is superseded by the Phase 1.5 true-subset build, fonts.css total=20 — see §11 A4. Updated again for §12: totals 386/386/429 and the
-manifest grew to 26 pairs.)
+manifest grew to 26 pairs. Updated again for §13: totals
+388/388/431, manifest unchanged at 26 pairs.)
 
 Python and TypeScript verifiers agree exactly on both themes.
 All 26 declared contrast pairs pass WCAG ≥4.5:1 (labelled WCAG, not
@@ -592,3 +593,124 @@ chosen under CP-A1) is overruled by the Apple precedent.
   files byte-identical. Content parity unchanged: 123 cards
   (9 feature + 114 entries) / 9 sections / 99 `<img>`,
   marble-only link (index.html untouched this round).
+
+## 13. Swiss Style refinement pass (2026-12-27)
+
+Yasutaka's direction: 「デザインのデザインもスイス・スタイル
+あたりも良いね」 — Swiss Style (International Typographic Style)
+as a "design of the design" reference. Canon note:
+`canon/SWISS.md` (DRAFT; the classic books were not read directly
+in this pass — every book-derived claim in the note is marked
+[secondary], no page numbers or quotations recorded). The Apple
+glass layer and the §12 accents (#2997ff / #0066cc) are
+untouched; the classic Swiss red accent is explicitly NOT
+adopted (SWISS.md composition note [PROPOSED]).
+
+### Declared grid
+
+Unit **2px** (the finest step of the canon spacing scale);
+**12 columns**; gutter = `--card-gap` token **16px**; shared
+measure **max-width 1080px** (= 540 units) for the three layout
+containers (main, .head-in, footer); page margin from
+`layout_tokens.json` as before. The 12-column count is
+[judgment: web translation] — no numeric grid prescription
+attributed to Müller-Brockmann was verified (SWISS.md, Gaps).
+
+### Per-target results
+
+1. **Grid discipline.** Feature panel spans changed
+   1.5fr/1fr → **7fr/5fr** (7 + 5 = 12 columns, same visual
+   ratio, now a whole-column split). Script check
+   (`site/tools/check_grid.py`, new): **total=77 checked=77
+   unchecked=0** — every width/margin/padding component in
+   style.css is a multiple of the 2px unit or a token resolving
+   to one; the feature spans sum to 12; the three containers
+   share the 1080px measure. Recorded exceptions (governed by
+   other canon rules, stated in the script header, not silently
+   skipped): heights/min-heights (touch-target canon — 44px
+   targets, 52px search field), 1px functional hairlines,
+   border-radius, outline, font sizes (type scale), the 672px
+   media breakpoint (a viewport condition; also a multiple of
+   the unit).
+2. **Flush-left.** `text-align:left` is now explicit on `body`;
+   no centred or justified text setting exists in style.css.
+   Recorded exception (SWISS.md SW-2): `.initial` centres its
+   single glyph inside its tile via flex — glyph placement
+   inside a component, not text setting.
+3. **Hierarchy by size/weight/space only — ornament removals.**
+   Removed, each judged individually:
+   - `h2` bottom border (1px rule under every section heading):
+     pure separator ornament once spacing does the job —
+     removed; heading padding-bottom went to the space-0 token.
+   - `.stats` top border + its 24px padding-top: a decorative
+     rule above the stats row — removed; the row is now
+     separated by its 32px margin alone.
+   Kept, with reasons: card/feature/entry 1px borders and the
+   glass toolbar/nav borders are functional hairlines (HIG
+   standard-material separation and the glass edge, EFFECTS.md),
+   not ornament; the `.tag` tonal fill is a colour-role token,
+   not decoration added this pass.
+4. **Index typography.** `.entry-idx` (No.001–123) and
+   `h2 .h2-idx` (01–09) now share one treatment: tabular
+   figures (already present), letter-spacing unified at 0.08em,
+   and a fixed `min-width: var(--space-48)` measure so the
+   numeral column aligns down the whole index. `.feat-idx`
+   already matched (tabular, 0.08em).
+5. **White space.** Increased via existing tokens only:
+   `--section-gap` 32 → **48** (through `set_layout.py`, so
+   `layout_tokens.json` stays the single source; this widens
+   section separation, the chips-nav and controls bottom
+   margins together), hero top padding 32 → 48, lede top margin
+   24 → 32. Margin literal scan after the change: **total=52
+   declarations checked=52 violations=0** (same counting as §4).
+
+### Verification (actual runs, 2026-12-27)
+
+Both verifiers PASS with identical numbers: themes total=388
+checked=388 unchecked=0, style.css total=431 checked=431
+unchecked=0, Floor 0 / Reflex 0 (§3 table updated); the 26-pair
+WCAG manifest passes inside those totals. Grid check: 77/77/0
+above. `set_layout.py --page-margin 13` → exit 1, both files
+md5-identical (fail-closed intact). Content parity unchanged:
+123 cards (9 features + 114 rows) / 9 sections / 99 `<img>`,
+marble-only link. No TS change (CSS + tokens only), so
+`assets/app.js` is untouched. Self-tests: Python 14/14,
+TS 11/11, planted 6/6.
+
+## 14. Kenya Hara『デザインのデザイン』layer (2026-12-27)
+
+Yasutaka's addition: the book literally titled
+『デザインのデザイン』 — Kenya Hara (原研哉）, 岩波書店 2003;
+English ed. *Designing Design*, Lars Müller Publishers 2007 —
+as the second "design of design" reference. Canon note:
+`canon/DESIGNING_DESIGN.md` (DRAFT; bibliographic facts and
+chapter structure verified from library catalogues, the
+publisher's summary and Hara's university profile; the book
+itself was not read — no page numbers or quotations recorded).
+
+Composition [PROPOSED, stated in full in DESIGNING_DESIGN.md]:
+**Swiss Style = the ordering system** (how elements are
+placed); **Hara = the stance toward emptiness and
+information** (how much is placed, and what the unfilled part
+is for). No conflict found in this pass.
+
+Site application — only where a concept changes something
+checkable; the rest is recorded as stance-only in the note,
+with no CSS change forced to justify it:
+
+- **DD-1 白 / emptiness as a vessel** → reinforces Swiss SW-6
+  and is the stance behind the §13 whitespace changes (gap
+  token 48, ornament rules removed so space does the
+  separating). No DD-1 change beyond §13.
+- **DD-4 情報の建築 (information architecture)** → names what
+  the site already is: the numbered index (001–123 / 01–09),
+  9 categories, search + filter as structure. The §13 index-
+  numeral measure is its concrete tightening. No separate
+  DD-4 change.
+- **DD-2 Ex-formation, DD-3 Re-design, DD-5 emptiness as
+  information** → **stance-only, no site change** (reasons in
+  DESIGNING_DESIGN.md: an index's job is to make things
+  findable; re-design was already enacted in §10; the
+  no-invented-photos rule predates the note). Saying so
+  plainly, per the brief: these concepts justified no CSS
+  change and none was made for them.

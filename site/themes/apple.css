@@ -3,7 +3,7 @@
 :root{
  --page-margin:24px;
  --page-margin-mobile:16px;
- --section-gap:32px;
+ --section-gap:48px;
  --card-gap:16px;
  --card-padding:16px;
  --header-gap:8px;
@@ -33,7 +33,7 @@
 
 
 *{box-sizing:border-box}
-body{margin:var(--space-0);font-family:var(--font-sans);background:var(--bg);color:var(--ink);font-size:var(--fs-body);line-height:1.7}
+body{margin:var(--space-0);font-family:var(--font-sans);background:var(--bg);color:var(--ink);font-size:var(--fs-body);line-height:1.7;text-align:left}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* Functional layer (navigation/controls). Floating glass toolbar in
@@ -59,16 +59,23 @@ body{margin:var(--space-0);font-family:var(--font-sans);background:var(--bg);col
 .margin-setting input[type="number"]{width:96px;min-height:44px;padding:var(--space-8);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--glass-fill);color:var(--ink);font-size:var(--fs-chip)}
 .msg{color:var(--acc-glass);font-size:var(--fs-meta)}
 
+/* Swiss grid (REPORT §13, canon/SWISS.md): one measure for every
+   major block — max-width 1080px = 540 units of the 2px grid
+   unit (the finest step of the canon spacing scale); 12 columns
+   with the --card-gap token (16px) as gutter; the feature panel
+   spans 7 + 5 of the 12 columns. Every width / margin / padding
+   component in this file is a multiple of the 2px unit or a token
+   resolving to one. Verified by tools/check_grid.py. */
 main{max-width:1080px;margin-inline:auto;padding:var(--space-48) var(--page-margin) var(--space-48)}
 
 /* Hero — editorial title block: display type, generous whitespace,
    data stats. No card grid above the fold; the first thing after
    the hero is the glass category nav and the first feature panel. */
-.hero{padding:var(--space-32) var(--space-0) var(--space-48)}
+.hero{padding:var(--space-48) var(--space-0) var(--space-48)}
 .eyebrow{color:var(--acc);font-size:var(--fs-meta);font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin:var(--space-0) var(--space-0) var(--space-16)}
 .display{font-family:var(--font-display);font-size:var(--fs-display);line-height:1.2;letter-spacing:0.03em;font-weight:700;font-feature-settings:"palt";margin:var(--space-0)}
-.lede{color:var(--ink2);font-size:var(--fs-body);line-height:1.8;max-width:36em;margin:var(--space-24) var(--space-0) var(--space-0)}
-.stats{display:flex;flex-wrap:wrap;gap:var(--space-32);margin:var(--space-32) var(--space-0) var(--space-0);padding:var(--space-24) var(--space-0) var(--space-0);border-top:1px solid var(--line)}
+.lede{color:var(--ink2);font-size:var(--fs-body);line-height:1.8;max-width:36em;margin:var(--space-32) var(--space-0) var(--space-0)}
+.stats{display:flex;flex-wrap:wrap;gap:var(--space-32);margin:var(--space-32) var(--space-0) var(--space-0);padding:var(--space-0)}
 .stat{display:flex;flex-direction:column;gap:var(--space-2)}
 .stat-num{font-size:var(--fs-heading);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
 .stat-label{color:var(--ink2);font-size:var(--fs-meta)}
@@ -103,8 +110,8 @@ main{max-width:1080px;margin-inline:auto;padding:var(--space-48) var(--page-marg
 
 /* Sections — numbered editorial headings (index rail feel). */
 section{margin:var(--space-0) var(--space-0) var(--section-gap)}
-h2{font-size:var(--fs-heading);line-height:1.3;margin:var(--space-0) var(--space-0) var(--space-16);padding:var(--space-0) var(--space-0) var(--space-12);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:var(--space-12)}
-h2 .h2-idx{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+h2{font-size:var(--fs-heading);line-height:1.3;margin:var(--space-0) var(--space-0) var(--space-16);padding:var(--space-0);display:flex;align-items:baseline;gap:var(--space-12)}
+h2 .h2-idx{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0.08em;min-width:var(--space-48)}
 h2 .h2-name{font-family:var(--font-display);font-weight:700}
 h2 .count{font-weight:400;color:var(--ink2);font-size:var(--fs-meta)}
 .entries{display:flex;flex-direction:column;gap:var(--card-gap)}
@@ -119,7 +126,7 @@ h2 .count{font-weight:400;color:var(--ink2);font-size:var(--fs-meta)}
    not overlay: text over arbitrary photos cannot be contrast-
    verified, so the title sits on the surface token where the WCAG
    pairs hold). */
-.feature{display:grid;grid-template-columns:1.5fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-feature);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease-spring)}
+.feature{display:grid;grid-template-columns:7fr 5fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-feature);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease-spring)}
 .feature-media{aspect-ratio:16/10;background:var(--surface2)}
 .feature-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur) var(--ease-spring)}
 .feature-body{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-24);justify-content:center}
@@ -133,7 +140,7 @@ h2 .count{font-weight:400;color:var(--ink2);font-size:var(--fs-meta)}
    grid): global index number, photo thumb, name + meta, link. Rows
    scan like a printed index; photography leads via the features. */
 .entry{display:grid;grid-template-columns:auto 128px 1fr auto;align-items:center;gap:var(--card-gap);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:var(--space-12) var(--space-16);box-shadow:var(--shadow);transition:transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease-spring)}
-.entry-idx{color:var(--ink2);font-size:var(--fs-meta);font-variant-numeric:tabular-nums;letter-spacing:0.04em}
+.entry-idx{color:var(--ink2);font-size:var(--fs-meta);font-variant-numeric:tabular-nums;letter-spacing:0.08em;min-width:var(--space-48)}
 .entry .thumb{border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:16/10;background:var(--surface2)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur) var(--ease-spring)}
 .initial{display:flex;align-items:center;justify-content:center;height:100%;font-size:var(--fs-heading);color:var(--ink3);background:var(--surface2)}
