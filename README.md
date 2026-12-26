@@ -5,6 +5,10 @@ Design judgement with a canonical source instead of vibes: the
 machine-checkable canon, a verifier (Python + TypeScript ports), and
 a worked-example site that is checked against the canon.
 
+**Live site:** https://consulenteidealistas.github.io/GAFAM-Design/
+(entrance — redirects to the site) ·
+direct: https://consulenteidealistas.github.io/GAFAM-Design/site/
+
 ## Governing principle
 
 **Follow established footsteps first** — follow established footsteps
