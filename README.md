@@ -89,10 +89,15 @@ python3 site/tools/build_themes.py        # regenerate per-theme CSS
 ## The site in one paragraph
 
 Same content as the live Blender Materials index (123 materials,
-literature counts, photos where the source data has them), two full
-themes switchable on the page and persisted: **gafam** (default —
-the GAFAM synthesis) and **apple** (Apple HIG, with the Liquid Glass
-functional layer from `canon/EFFECTS.md`). Every margin comes from
+literature counts, photos where the source data has them). Since
+2026-12-27 the composition is an original editorial photo index
+(display-type hero, per-category feature panels, numbered index
+rows, glass category nav — the inherited Blender-site layout is
+gone; rationale in `REPORT.md` §10), in two full themes switchable
+on the page and persisted: **apple** (default — dark, quiet,
+photo-led; Apple HIG with the Liquid Glass functional layer from
+`canon/EFFECTS.md`) and **gafam** (the light GAFAM synthesis on the
+same structure). Every margin comes from
 `site/assets/layout_tokens.json` through CSS variables; the on-page
 margin input accepts canon-scale values only. Both themes pass the
 verifier with Floor 0 / Reflex 0 — see `REPORT.md`.

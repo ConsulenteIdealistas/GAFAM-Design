@@ -13,15 +13,20 @@
 /* GENERATED-LAYOUT-END */
 
 :root{
- --bg:#f5f5f7; --surface:#ffffff; --surface2:#e8e8ed; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:rgba(60,60,67,0.4); --acc:#0066cc; --btn:#0071e3; --on-acc:#ffffff; --tonal:#e8e8ed; --tonal-ink:#1d1d1f; --line:rgba(0,0,0,0.08); --glass:rgba(251,251,253,0.72); --blur:20px; --sat:180%; --shadow:none; --shadow-head:0 1px 0 rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06); --shadow-seg:0 1px 3px rgba(0,0,0,0.12); --glass-fill:rgba(255,255,255,0.55); --fill2:rgba(120,120,128,0.12); --shadow-glass:inset 0 1px 0 rgba(255,255,255,0.65), 0 12px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06); --shadow-glass-scrolled:inset 0 1px 0 rgba(255,255,255,0.65), 0 16px 40px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.08); --shadow-lift:0 12px 32px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08); --radius-card:18px; --radius-sm:12px; --dur:250ms; --ease:cubic-bezier(0.32, 0.72, 0, 1); --ease-spring:cubic-bezier(0.34, 1.3, 0.4, 1);
+ --bg:#101014; --surface:#17171c; --surface2:#1e1e24; --ink:#f5f5f7; --ink2:#a7a7ad; --ink3:rgba(235,235,245,0.38); --acc:#8fb8dd; --btn:#33608c; --on-acc:#ffffff; --tonal:#1e1e24; --tonal-ink:#f5f5f7; --line:rgba(255,255,255,0.14); --glass:rgba(16,16,20,0.72); --blur:20px; --sat:180%; --shadow:none; --shadow-head:0 12px 32px rgba(0,0,0,0.45); --shadow-seg:0 1px 3px rgba(0,0,0,0.4); --glass-fill:rgba(255,255,255,0.08); --fill2:rgba(255,255,255,0.08); --shadow-glass:inset 0 1px 0 rgba(255,255,255,0.14), 0 12px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.35); --shadow-glass-scrolled:inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 40px rgba(0,0,0,0.55), 0 4px 12px rgba(0,0,0,0.4); --shadow-lift:0 16px 40px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.35); --radius-card:18px; --radius-sm:12px; --radius-feature:28px; --fs-body:17px; --fs-display:60px; --fs-feature:32px; --fs-title:34px; --fs-heading:28px; --fs-card:17px; --fs-sub:14px; --fs-meta:13px; --fs-chip:14px; --dur:250ms; --ease:cubic-bezier(0.32, 0.72, 0, 1); --ease-spring:cubic-bezier(0.34, 1.3, 0.4, 1);
 }
 
-/* Blender Materials — themed site styles.
-   Canon: ../canon/ (CONSENSUS.md rules + EFFECTS.md materials layer).
-   Margin/padding/gap literals exist ONLY inside the GENERATED-LAYOUT
-   block (from layout_tokens.json via tools/set_layout.py). Everywhere
-   else: var(--...) only. Colours/effects are tokens in the theme
-   blocks; component rules use var(--...) only (DC-HEX-01). */
+/* Blender Materials index — editorial photo index (2026-12-27,
+   built from scratch on the canon; see ../REPORT.md §10 for the
+   design rationale). The inherited Blender-site composition (cream
+   page, uniform small-card grid) is gone: display-type hero,
+   per-category feature panels, numbered index rows, glass category
+   nav. Canon: ../canon/ (CONSENSUS.md rules + EFFECTS.md materials
+   layer). Margin/padding/gap literals exist ONLY inside the
+   GENERATED-LAYOUT block (from layout_tokens.json via
+   tools/set_layout.py). Everywhere else: var(--...) only. Colours
+   and effects are tokens in the theme blocks; component rules use
+   var(--...) only (DC-HEX-01). */
 
 
 
@@ -31,107 +36,128 @@
 body{margin:var(--space-0);font-family:-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs-body);line-height:1.5}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-/* Functional layer (navigation/controls). Apple theme: Liquid Glass
-   regular variant as a web translation — translucent + backdrop blur,
-   used ONLY here and in .controls, never on content cards
-   (HIG Materials: don't use Liquid Glass in the content layer).
-   GAFAM theme: Material top app bar at rest, elevation on scroll. */
-.site-head{position:sticky;top:var(--space-0);z-index:10;background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));border-bottom:1px solid var(--line);transition:box-shadow var(--dur) var(--ease)}
-.site-head.scrolled{box-shadow:var(--shadow-head)}
-.head-in{max-width:1080px;margin-inline:auto;padding:var(--space-12) var(--page-margin);display:flex;flex-wrap:wrap;gap:var(--header-gap);align-items:center}
-.brand{margin-inline-end:auto}
-h1{font-size:var(--fs-title);line-height:1.2;letter-spacing:-0.02em;font-weight:700;margin:var(--space-0)}
-.subtitle{color:var(--ink2);font-size:var(--fs-sub);margin:var(--space-0)}
-.themeswitch{display:flex;gap:var(--space-2);background:var(--surface2);border-radius:999px;padding:var(--space-2)}
+/* Functional layer (navigation/controls). Floating glass toolbar in
+   BOTH themes (apple: Liquid Glass regular variant as a web
+   translation — translucent + backdrop blur; gafam: Material-style
+   translucent bar with the same floating form [judgment]). Glass is
+   used ONLY in this functional layer and the glass category nav,
+   never on content (HIG Materials prohibition). Condenses on scroll
+   via the .scrolled class from app.ts (scroll edge effect). */
+.site-head{position:sticky;top:var(--space-12);z-index:10;margin:var(--space-12) var(--page-margin) var(--space-0);background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-glass);transition:box-shadow var(--dur) var(--ease)}
+.site-head.scrolled{box-shadow:var(--shadow-glass-scrolled)}
+.head-in{max-width:1080px;margin-inline:auto;padding:var(--space-12) var(--space-24);display:flex;flex-wrap:wrap;gap:var(--header-gap);align-items:center;transition:padding var(--dur) var(--ease)}
+.site-head.scrolled .head-in{padding-top:var(--space-8);padding-bottom:var(--space-8)}
+.brand{margin-inline-end:auto;display:flex;align-items:baseline;gap:var(--space-12)}
+.brand-name{font-size:var(--fs-card);font-weight:700;letter-spacing:0.02em}
+.brand-count{color:var(--ink2);font-size:var(--fs-meta)}
+.themeswitch{display:flex;gap:var(--space-2);background:var(--fill2);border-radius:999px;padding:var(--space-2)}
 .themeswitch button{min-height:44px;padding:var(--space-8) var(--space-16);border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:var(--fs-chip);cursor:pointer;transition:background-color var(--dur) var(--ease), color var(--dur) var(--ease)}
 .themeswitch button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc)}
-:root[data-theme="apple"] .themeswitch button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-seg)}
+:root[data-theme="apple"] .themeswitch button[aria-pressed="true"]{background:var(--surface2);color:var(--ink);box-shadow:var(--shadow-seg)}
 .margin-setting{display:flex;flex-wrap:wrap;gap:var(--header-gap);align-items:center;font-size:var(--fs-chip)}
-.margin-setting input[type="number"]{width:96px;min-height:44px;padding:var(--space-8);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font-size:var(--fs-chip)}
+.margin-setting input[type="number"]{width:96px;min-height:44px;padding:var(--space-8);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--glass-fill);color:var(--ink);font-size:var(--fs-chip)}
 .msg{color:var(--acc);font-size:var(--fs-meta)}
 
-main{max-width:1080px;margin-inline:auto;padding:var(--section-gap) var(--page-margin) var(--space-48)}
+main{max-width:1080px;margin-inline:auto;padding:var(--space-48) var(--page-margin) var(--space-48)}
+
+/* Hero — editorial title block: display type, generous whitespace,
+   data stats. No card grid above the fold; the first thing after
+   the hero is the glass category nav and the first feature panel. */
+.hero{padding:var(--space-32) var(--space-0) var(--space-48)}
+.eyebrow{color:var(--acc);font-size:var(--fs-meta);font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin:var(--space-0) var(--space-0) var(--space-16)}
+.display{font-size:var(--fs-display);line-height:1.1;letter-spacing:-0.02em;font-weight:800;margin:var(--space-0)}
+.lede{color:var(--ink2);font-size:var(--fs-body);line-height:1.6;max-width:36em;margin:var(--space-24) var(--space-0) var(--space-0)}
+.stats{display:flex;flex-wrap:wrap;gap:var(--space-32);margin:var(--space-32) var(--space-0) var(--space-0);padding:var(--space-24) var(--space-0) var(--space-0);border-top:1px solid var(--line)}
+.stat{display:flex;flex-direction:column;gap:var(--space-2)}
+.stat-num{font-size:var(--fs-heading);font-weight:700;line-height:1.2}
+.stat-label{color:var(--ink2);font-size:var(--fs-meta)}
+
+/* Category navigation — a designed glass element (functional layer):
+   a pill bar of category buttons. Apple theme: Liquid Glass pill
+   [judgment: web translation]. Gafam theme: tonal track. */
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-0) var(--space-0) var(--section-gap);background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));border:1px solid var(--line);border-radius:999px;padding:var(--space-8);box-shadow:var(--shadow-glass)}
+.chip{min-height:44px;display:inline-flex;align-items:center;padding:var(--space-8) var(--space-16);border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font-size:var(--fs-chip);cursor:pointer;transition:background-color var(--dur) var(--ease), color var(--dur) var(--ease)}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--on-acc)}
+:root[data-theme="apple"] .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
 .controls{display:flex;flex-wrap:wrap;gap:var(--header-gap);align-items:center;margin:var(--space-0) var(--space-0) var(--section-gap)}
 .search{flex:1;min-width:200px;display:flex;align-items:center;gap:var(--header-gap);background:var(--surface2);border-radius:999px;padding:var(--space-0) var(--space-16);min-height:52px}
 .search input{flex:1;border:0;background:transparent;color:var(--ink);font-size:var(--fs-body);min-height:52px;outline:none}
 .count{color:var(--ink2);font-size:var(--fs-meta)}
-.chips{display:flex;flex-wrap:wrap;gap:var(--header-gap);margin:var(--space-0) var(--space-0) var(--section-gap)}
-.chip{min-height:44px;display:inline-flex;align-items:center;padding:var(--space-8) var(--space-16);border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:var(--fs-chip);cursor:pointer;transition:background-color var(--dur) var(--ease), color var(--dur) var(--ease)}
-.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-/* Apple theme: category selector becomes a segmented control
-   (grey track, white pill, hairline) — HIG pattern, [judgment]. */
-:root[data-theme="apple"] .chips{background:var(--surface2);border-radius:999px;padding:var(--space-2);gap:var(--space-2)}
-:root[data-theme="apple"] .chip{border-color:transparent;background:transparent}
-:root[data-theme="apple"] .chip[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-seg)}
 
-/* ---- Apple effects layer (canon EFFECTS.md; every number below is
-   [judgment: web translation] — Apple publishes no numeric blur,
-   shadow or spring values). Liquid Glass is used ONLY in this
-   functional layer (floating toolbar + control pills); content cards
-   stay standard material: opaque, hairline, no backdrop blur. */
-/* Floating glass toolbar: detached pill, specular top edge (inset
-   highlight in --shadow-glass), soft shadow; condenses on scroll
-   (tighter padding, subtitle gone, stronger shadow = scroll edge
-   effect). */
-:root[data-theme="apple"] .site-head{top:var(--space-12);margin:var(--space-12) var(--page-margin) var(--space-0);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-glass)}
-:root[data-theme="apple"] .site-head.scrolled{box-shadow:var(--shadow-glass-scrolled)}
-:root[data-theme="apple"] .head-in{transition:padding var(--dur) var(--ease)}
-:root[data-theme="apple"] .site-head.scrolled .head-in{padding-top:var(--space-8);padding-bottom:var(--space-8)}
-:root[data-theme="apple"] .site-head.scrolled .subtitle{display:none}
-/* Controls ON the glass: translucent fills, vibrancy-tier text
-   (--ink label / --ink2 secondaryLabel on the glass). */
-:root[data-theme="apple"] .themeswitch{background:var(--fill2)}
-:root[data-theme="apple"] .margin-setting input[type="number"]{background:var(--glass-fill)}
-:root[data-theme="apple"] .controls{background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));border:1px solid var(--line);border-radius:999px;padding:var(--space-8) var(--space-16);box-shadow:var(--shadow-glass)}
-:root[data-theme="apple"] .search{background:var(--fill2)}
-:root[data-theme="apple"] .chips{background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));border:1px solid var(--line);box-shadow:var(--shadow-seg)}
-/* Scroll reveal (JS IntersectionObserver adds body.reveal-on and
-   .revealed per card, with --reveal-delay stagger). No-JS / gafam:
-   no initial state, cards simply visible. */
-:root[data-theme="apple"] body.reveal-on .card{opacity:0;transform:translateY(16px);transition:transform 400ms var(--ease-spring) var(--reveal-delay,0ms),box-shadow 400ms var(--ease-spring) var(--reveal-delay,0ms),opacity 400ms var(--ease-spring) var(--reveal-delay,0ms)}
-:root[data-theme="apple"] body.reveal-on .card.revealed{opacity:1;transform:none}
-/* Card interaction: hover lift + shadow growth, photo zoom (clipped
-   by .thumb), press-down feedback. Spring-like easing throughout. */
-:root[data-theme="apple"] .thumb img{transition:transform var(--dur) var(--ease-spring)}
-:root[data-theme="apple"] .card:hover,:root[data-theme="apple"] body.reveal-on .card.revealed:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
-:root[data-theme="apple"] .card:hover .thumb img{transform:scale(1.06)}
-:root[data-theme="apple"] .card:active,:root[data-theme="apple"] body.reveal-on .card.revealed:active{transform:translateY(-2px) scale(0.99)}
-
+/* Sections — numbered editorial headings (index rail feel). */
 section{margin:var(--space-0) var(--space-0) var(--section-gap)}
-h2{font-size:var(--fs-heading);line-height:1.3;margin:var(--space-0) var(--space-0) var(--space-16);display:flex;align-items:baseline;gap:var(--header-gap)}
-h2 .h2-name{border-left:4px solid var(--acc);padding-left:var(--space-12)}
-h2 .count{font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--card-gap)}
+h2{font-size:var(--fs-heading);line-height:1.3;margin:var(--space-0) var(--space-0) var(--space-16);padding:var(--space-0) var(--space-0) var(--space-12);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:var(--space-12)}
+h2 .h2-idx{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+h2 .h2-name{font-weight:700}
+h2 .count{font-weight:400;color:var(--ink2);font-size:var(--fs-meta)}
+.entries{display:flex;flex-direction:column;gap:var(--card-gap)}
 
-/* Content layer. Standard materials only (Apple theme: opaque white
-   on grouped grey, hairline, no glass, no shadow). GAFAM theme:
-   Material elevation level +1 (shadow) at rest, +2 class on hover. */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:var(--card-padding);display:flex;flex-direction:column;gap:var(--space-8);box-shadow:var(--shadow);transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease)}
-.card:hover{transform:translateY(-2px)}
-.thumb{border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:16/9;background:var(--surface2)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.initial{display:flex;align-items:center;justify-content:center;height:100%;font-size:var(--fs-heading);color:var(--ink3);background:var(--surface2)}
-.card b{font-size:var(--fs-card);line-height:1.4}
-.meta{color:var(--ink2);font-size:var(--fs-meta)}
+/* Content layer. Standard materials only: opaque surfaces, hairline
+   borders, NO glass / backdrop blur on content (HIG prohibition).
+   Elevation by token: gafam rests at Material level +1 (--shadow),
+   apple rests flat and lifts only on interaction (--shadow-lift). */
+
+/* Feature panel — the first item of each category, shown LARGE:
+   split panel, big photography beside a title block (side title,
+   not overlay: text over arbitrary photos cannot be contrast-
+   verified, so the title sits on the surface token where the WCAG
+   pairs hold). */
+.feature{display:grid;grid-template-columns:1.5fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-feature);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease-spring)}
+.feature-media{aspect-ratio:16/10;background:var(--surface2)}
+.feature-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur) var(--ease-spring)}
+.feature-body{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-24);justify-content:center}
+.feat-idx{color:var(--ink2);font-size:var(--fs-meta);font-variant-numeric:tabular-nums;letter-spacing:0.08em}
+.feat-name{font-size:var(--fs-feature);line-height:1.3;font-weight:700}
 .tag{align-self:flex-start;background:var(--tonal);color:var(--tonal-ink);border-radius:999px;padding:var(--space-2) var(--space-8);font-size:var(--fs-meta)}
+.meta{color:var(--ink2);font-size:var(--fs-meta)}
 .go{margin-top:auto;min-height:44px;display:flex;align-items:center;color:var(--acc);font-size:var(--fs-meta);text-decoration:none}
+
+/* Standard entries — numbered index rows (not the old uniform card
+   grid): global index number, photo thumb, name + meta, link. Rows
+   scan like a printed index; photography leads via the features. */
+.entry{display:grid;grid-template-columns:auto 128px 1fr auto;align-items:center;gap:var(--card-gap);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:var(--space-12) var(--space-16);box-shadow:var(--shadow);transition:transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease-spring)}
+.entry-idx{color:var(--ink2);font-size:var(--fs-meta);font-variant-numeric:tabular-nums;letter-spacing:0.04em}
+.entry .thumb{border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:16/10;background:var(--surface2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur) var(--ease-spring)}
+.initial{display:flex;align-items:center;justify-content:center;height:100%;font-size:var(--fs-heading);color:var(--ink3);background:var(--surface2)}
+.entry-main{display:flex;flex-direction:column;gap:var(--space-4)}
+.entry-main b{font-size:var(--fs-card);line-height:1.4}
+.entry .go{margin-top:var(--space-0)}
+
+/* Card interaction (both themes): hover lift + shadow growth, photo
+   zoom clipped by the thumb frame, press-down feedback. Spring-like
+   easing token; durations on the canon motion set. */
+.card:hover,body.reveal-on .card.revealed:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+.card:hover .thumb img,.card:hover .feature-media img{transform:scale(1.06)}
+.card:active,body.reveal-on .card.revealed:active{transform:translateY(-2px) scale(0.99)}
+
+/* Scroll reveal (JS IntersectionObserver adds body.reveal-on and
+   .revealed per card, with --reveal-delay stagger). No-JS: no
+   initial hidden state, every card simply visible. Under
+   prefers-reduced-motion the slide is removed (plain fade). */
+body.reveal-on .card{opacity:0;transform:translateY(16px);transition:transform 400ms var(--ease-spring) var(--reveal-delay,0ms),box-shadow 400ms var(--ease-spring) var(--reveal-delay,0ms),opacity 400ms var(--ease-spring) var(--reveal-delay,0ms)}
+body.reveal-on .card.revealed{opacity:1;transform:none}
+
 footer{max-width:1080px;margin-inline:auto;padding:var(--space-16) var(--page-margin);color:var(--ink2);font-size:var(--fs-meta)}
 
 @media (max-width:672px){
- .head-in{padding-inline:var(--page-margin-mobile)}
+ .head-in{padding-inline:var(--space-16)}
+ .site-head{margin-inline:var(--page-margin-mobile)}
  main{padding-inline:var(--page-margin-mobile)}
  footer{padding-inline:var(--page-margin-mobile)}
- :root[data-theme="apple"] .site-head{margin-inline:var(--page-margin-mobile)}
+ .display{font-size:40px}
+ .feature{grid-template-columns:1fr}
+ .entry{grid-template-columns:auto 96px 1fr auto}
+ .stats{gap:var(--space-24)}
 }
 /* HIG Motion: under Reduce Motion, replace movement with fades and
    drop transforms (canon EFFECTS.md, Apple motion — partial). */
 @media (prefers-reduced-motion: reduce){
  .card{transition-property:opacity}
  .card:hover{transform:none}
- .chip,.themeswitch button,.site-head{transition-property:opacity}
- /* Apple effects under Reduce Motion: reveal is a plain fade (no
-    slide), no photo zoom, no lift — movement replaced by fades. */
- :root[data-theme="apple"] body.reveal-on .card{transform:none;transition-property:opacity}
- :root[data-theme="apple"] .card:hover .thumb img{transform:none}
- .thumb img{transition-property:opacity}
+ .card:hover .thumb img,.card:hover .feature-media img{transform:none}
+ .chip,.themeswitch button,.site-head,.head-in{transition-property:opacity}
+ body.reveal-on .card{transform:none;transition-property:opacity}
+ .thumb img,.feature-media img{transition-property:opacity}
 }

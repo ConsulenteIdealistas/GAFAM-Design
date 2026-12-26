@@ -14,20 +14,27 @@ python3 -m http.server 8000   # from this folder
 
 ## Themes
 
+Composition (2026-12-27, from scratch — rationale in `../REPORT.md`
+§10): floating glass toolbar, display-type hero with data stats,
+glass category nav, per-category feature panels (first item, split
+photo + side title), standard entries as numbered index rows. The
+inherited Blender-site layout (uniform small-card grid) is retired.
+
 Two full themes, switchable on the page, persisted in localStorage
 (`bm-theme`), content identical:
 
-- **apple** (default when no theme is saved): bg `#f5f5f7`, accent
-  `#0066cc`, floating glass toolbar + glass control pills (Liquid
-  Glass functional layer only — see Effects in `../REPORT.md` §8),
-  scroll reveal and hover/press card effects, large title 34px,
-  cards radius 18px hairline (standard material, no glass),
-  segmented-control category selector, vibrancy-style text tiers
-  (`--ink` / `--ink2` / `--ink3`).
-- **gafam**: bg `#f8f9fa`, accent `#0b57d0`, sticky
-  translucent top bar, title 34px, pill search 52px, cards radius
-  16px with Material elevation shadow, images 16:9, tonal category
-  chips, section headings 24px with blue marker, body 17px.
+- **apple** (default when no theme is saved): dark, quiet,
+  photo-led — bg `#101014`, surfaces `#17171c` / `#1e1e24`, ink
+  `#f5f5f7`, desaturated steel-blue accent `#8fb8dd`, floating
+  glass toolbar + glass category nav (Liquid Glass functional
+  layer only — see `../REPORT.md` §8/§10), scroll reveal and
+  hover/press effects, display title 60px, feature radius 28px,
+  entries radius 18px hairline (standard material, no glass),
+  vibrancy-style text tiers (`--ink` / `--ink2` / `--ink3`).
+- **gafam**: the same structure in the light GAFAM synthesis —
+  bg `#f8f9fa`, accent `#0b57d0`, display title 54px, feature
+  radius 20px, entries radius 16px with Material elevation
+  shadow, tonal tag chips, body 17px.
 
 Theme = token overrides + component variants via
 `[data-theme="apple"]` on `<html>`; shared component CSS uses

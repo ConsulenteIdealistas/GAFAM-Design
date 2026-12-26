@@ -3,9 +3,10 @@
  * tsconfig.json and site/README.md for the build command).
  * Behaviour: theme switch (apple default / gafam, persisted),
  * page-margin variable (canon scale only, persisted), scroll-edge
- * effect + condense on the functional-layer header, scroll reveal
- * of cards (IntersectionObserver, staggered), search + category
- * filter, photo fallback.
+ * effect + condense on the functional-layer glass toolbar, scroll
+ * reveal of cards (feature panels + index rows;
+ * IntersectionObserver, staggered), search + category filter,
+ * photo fallback.
  */
 type ThemeName = "gafam" | "apple";
 
@@ -113,7 +114,7 @@ document.querySelectorAll<HTMLButtonElement>(".chip[data-track]").forEach((ch) =
 if (cards.length) applyFilter();
 
 /* ---- scroll reveal: cards fade/slide in with a slight stagger as
-        they enter the viewport (apple theme CSS only; the initial
+        they enter the viewport (both themes; the initial
         hidden state exists only while body.reveal-on is set here, so
         no-JS still shows every card). The stagger delay is cleared
         after the reveal so hover transitions are not delayed.

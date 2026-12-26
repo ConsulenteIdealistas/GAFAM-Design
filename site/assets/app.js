@@ -115,7 +115,7 @@ document.querySelectorAll(".chip[data-track]").forEach((ch) => {
 if (cards.length)
     applyFilter();
 /* ---- scroll reveal: cards fade/slide in with a slight stagger as
-        they enter the viewport (apple theme CSS only; the initial
+        they enter the viewport (both themes; the initial
         hidden state exists only while body.reveal-on is set here, so
         no-JS still shows every card). The stagger delay is cleared
         after the reveal so hover transitions are not delayed.
