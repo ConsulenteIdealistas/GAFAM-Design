@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build-ts/
+__pycache__/
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

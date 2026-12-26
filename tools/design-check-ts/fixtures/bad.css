@@ -1,0 +1,22 @@
+/* Intentional violations (planted, see run_tests.py PLANTED):
+   1. off-scale spacing 13px        -> DC-SPACING-01
+   2. off-scale font-size 21px      -> DC-TYPE-01
+   3. low contrast #777777 on #888888 -> DC-CONTRAST-01
+   4. too-small touch target 20px   -> DC-TARGET-01
+   5. off-scale radius 15px         -> DC-RADIUS-01
+   6. raw hex in component colour   -> DC-HEX-01 (the .pair-bad colour/background)
+*/
+.card {
+  padding: 13px;
+  border-radius: 15px;
+  font-size: 21px;
+}
+button.tiny {
+  width: 20px;
+  height: 20px;
+}
+.pair-bad {
+  color: #777777;
+  background-color: #888888;
+  font-size: 16px;
+}

@@ -1,0 +1,903 @@
+{
+ "canon_version": "0.1-prototype",
+ "fields": [
+  "spacing_base",
+  "spacing_scale",
+  "type_base",
+  "type_scale",
+  "radius_scale",
+  "touch_or_pointer_target",
+  "breakpoints",
+  "motion",
+  "contrast_rule",
+  "licence"
+ ],
+ "method": "Only official pages opened via browser.open / official-site search snippets were used as sources. Third-party summaries were used only as pointers and are never cited as source for a value. Any field not found on an official page is status not_found, value null.",
+ "researched": "2026-12-26",
+ "status_values": [
+  "verified",
+  "partial",
+  "not_found"
+ ],
+ "systems": [
+  {
+   "breakpoints": {
+    "source": "https://m3.material.io/foundations/layout/breakpoints/expanded and https://m3.material.io/foundations/layout/scaffold/panes (official-site search snippets + opened pages)",
+    "status": "verified",
+    "value": {
+     "compact": "0-599dp",
+     "expanded": "840-1199dp",
+     "expanded_margin_dp": 24,
+     "extra_large": "1600dp+",
+     "large": "1200-1599dp",
+     "medium": "600-839dp"
+    }
+   },
+   "contrast_rule": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "id": "material3",
+   "licence": {
+    "note": "No licence statement found on the official pages opened.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "motion": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "name": "Google Material Design 3",
+   "official_url": "https://m3.material.io",
+   "radius_scale": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "spacing_base": {
+    "note": "Official Grids & spacing page (opened) describes spacing qualitatively; no numeric base unit or scale in extracted text.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "spacing_scale": {
+    "source": "https://m3.material.io/foundations/layout/grids-spacing/spacing",
+    "status": "not_found",
+    "value": null
+   },
+   "touch_or_pointer_target": {
+    "note": "48dp is widely cited by third parties; NOT verified on an official page in this pass, so not recorded as canon.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "type_base": {
+    "note": "Official type-scale page returned no extractable text; values NOT invented.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "type_scale": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   }
+  },
+  {
+   "breakpoints": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "contrast_rule": {
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "status": "verified",
+    "value": {
+     "also_mentions": "APCA as a popular standard of measure (no APCA thresholds given on this page)",
+     "standard_named": "WCAG Level AA (as guidance in Accessibility Inspector)",
+     "text_18pt_or_bold": 3.0,
+     "text_up_to_17pt": 4.5
+    }
+   },
+   "id": "apple_hig",
+   "licence": {
+    "note": "HIG is guidance; no licence statement on pages opened.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "motion": {
+    "note": "No duration scale published on page opened.",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "status": "partial",
+    "value": {
+     "rule": "Respect Reduce Motion; replace axis transitions with fades, tighten springs"
+    }
+   },
+   "name": "Apple Human Interface Guidelines",
+   "official_url": "https://developer.apple.com/design/human-interface-guidelines",
+   "radius_scale": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "spacing_base": {
+    "note": "HIG publishes no single spacing token ladder (verified negative on pages opened).",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "spacing_scale": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "touch_or_pointer_target": {
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "status": "verified",
+    "value": {
+     "ios_default_pt": "44x44",
+     "ios_minimum_pt": "28x28",
+     "macos_default_pt": "28x28",
+     "macos_minimum_pt": "20x20",
+     "padding_around_bezeled_pt": 12,
+     "padding_around_unbezeled_pt": 24,
+     "visionos_default_pt": "60x60"
+    }
+   },
+   "type_base": {
+    "source": "https://developer.apple.com/design/human-interface-guidelines/typography",
+    "status": "verified",
+    "value": {
+     "body_leading_pt_at_default": 22,
+     "default_pt": 17,
+     "minimum_pt": 11,
+     "platform": "iOS/iPadOS"
+    }
+   },
+   "type_scale": {
+    "source": "https://developer.apple.com/design/human-interface-guidelines/typography",
+    "status": "partial",
+    "value": {
+     "macos_default_pt": 13,
+     "macos_minimum_pt": 10,
+     "note": "Dynamic Type text styles exist per platform; full per-style tables are in platform Specifications / Design Resources, only part extracted."
+    }
+   }
+  },
+  {
+   "breakpoints": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "contrast_rule": {
+    "source": "https://fluent2.microsoft.design/typography",
+    "status": "verified",
+    "value": {
+     "large_definition": "above 18.5px bold or 24px regular",
+     "large_text_min": 3.0,
+     "standard_text_min": 4.5
+    }
+   },
+   "id": "fluent2",
+   "licence": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "motion": {
+    "note": "Global tokens store animation per design-tokens page; no numeric durations extracted.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "name": "Microsoft Fluent 2",
+   "official_url": "https://fluent2.microsoft.design",
+   "radius_scale": {
+    "source": "https://fluent2.microsoft.design/shapes (official-site search snippet)",
+    "status": "verified",
+    "unit": "px, plus Circle 50%",
+    "value": [
+     0,
+     2,
+     4,
+     8,
+     12
+    ]
+   },
+   "spacing_base": {
+    "note": "Official design-tokens page (opened) confirms spacing tokens exist in global/alias layers but the numeric ramp was in images, not extractable text. 4px base is third-party-attested only here -> NOT recorded.",
+    "source": "https://fluent2.microsoft.design/design-tokens",
+    "status": "not_found",
+    "value": null
+   },
+   "spacing_scale": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "touch_or_pointer_target": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "type_base": {
+    "source": "https://fluent2.microsoft.design/typography",
+    "status": "verified",
+    "value": {
+     "body1_line_height_px": 20,
+     "body1_px": 14,
+     "font": "Segoe UI",
+     "platform": "web"
+    }
+   },
+   "type_scale": {
+    "source": "https://fluent2.microsoft.design/typography",
+    "status": "verified",
+    "value": {
+     "web_px_size_lineheight": [
+      [
+       10,
+       14
+      ],
+      [
+       12,
+       16
+      ],
+      [
+       14,
+       20
+      ],
+      [
+       16,
+       22
+      ],
+      [
+       20,
+       26
+      ],
+      [
+       24,
+       32
+      ],
+      [
+       28,
+       36
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       40,
+       52
+      ],
+      [
+       68,
+       92
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "breakpoints": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "contrast_rule": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "id": "cloudscape",
+   "interpretation_note": "[judgment] GAFAM 'A' (Amazon) has no other complete public design system; Cloudscape is Amazon/AWS's public official system and is used as the Amazon entry.",
+   "licence": {
+    "note": "Licence name (e.g. Apache-2.0) NOT_FOUND on official text extracted.",
+    "source": "https://cloudscape.design/llms.txt (official-site snippet: 'open source design system for the cloud')",
+    "status": "partial",
+    "value": {
+     "open_source": true
+    }
+   },
+   "motion": {
+    "source": "https://cloudscape.design/foundation/visual-foundation/motion/ (official-site search snippet)",
+    "status": "verified",
+    "value": {
+     "durations_ms": [
+      115,
+      165,
+      250
+     ],
+     "easing_curves": {
+      "A": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "B": [
+       1,
+       0,
+       0.83,
+       1
+      ],
+      "C": [
+       0.84,
+       0,
+       0.16,
+       1
+      ]
+     }
+    }
+   },
+   "name": "Amazon Cloudscape Design System",
+   "official_url": "https://cloudscape.design",
+   "radius_scale": {
+    "note": "Border-radius tokens exist and are themeable (official Theming page); numeric values NOT_FOUND in extracted text.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "spacing_base": {
+    "source": "https://cloudscape.design/foundation/visual-foundation/spacing/",
+    "status": "verified",
+    "unit": "px",
+    "value": 4
+   },
+   "spacing_scale": {
+    "source": "https://cloudscape.design/foundation/visual-foundation/spacing/",
+    "status": "verified",
+    "unit": "px",
+    "value": [
+     2,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     32,
+     40
+    ]
+   },
+   "touch_or_pointer_target": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "type_base": {
+    "note": "'Don't use font size smaller than 12px' is official; body size not stated in extracted text.",
+    "source": "https://cloudscape.design/foundation/visual-foundation/typography/",
+    "status": "partial",
+    "value": {
+     "font": "Open Sans",
+     "minimum_font_size_px": 12
+    }
+   },
+   "type_scale": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   }
+  },
+  {
+   "breakpoints": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "contrast_rule": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "id": "meta_astryx",
+   "licence": {
+    "note": "MIT is claimed by third-party articles only; not stated on official docs pages opened -> NOT recorded.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "motion": {
+    "source": "https://astryx.atmeta.com/docs/tokens",
+    "status": "verified",
+    "value": {
+     "durations_ms": [
+      130,
+      175,
+      230,
+      310,
+      410,
+      550,
+      730,
+      975,
+      1300
+     ],
+     "ease_exit": [
+      0.3,
+      0,
+      0.6,
+      0.6
+     ],
+     "ease_standard": [
+      0.24,
+      1,
+      0.4,
+      1
+     ],
+     "exit_ms": 175
+    }
+   },
+   "name": "Meta Astryx (Meta's public open-source design system)",
+   "official_url": "https://astryx.atmeta.com",
+   "radius_scale": {
+    "source": "https://astryx.atmeta.com/docs/tokens",
+    "status": "verified",
+    "unit": "px (--radius-none/data-key/inner/element/container/chat/page/full)",
+    "value": [
+     0,
+     2,
+     8,
+     12,
+     16,
+     28,
+     32,
+     9999
+    ]
+   },
+   "spacing_base": {
+    "source": "https://astryx.atmeta.com/docs/spacing (official-site search snippet) and https://astryx.atmeta.com/docs/tokens",
+    "status": "verified",
+    "unit": "px (0.25rem steps at 16px root)",
+    "value": 4
+   },
+   "spacing_scale": {
+    "source": "https://astryx.atmeta.com/docs/tokens",
+    "status": "verified",
+    "unit": "px equivalents of --spacing-0..12 rem tokens",
+    "value": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32,
+     36,
+     40,
+     44,
+     48
+    ]
+   },
+   "status_note": "A complete public Meta token system DOES exist as of this research: Astryx, at astryx.atmeta.com (footer: (c)2026 Meta Platforms, Inc.). Recorded from official docs pages opened directly. The older Facebook Design System (FDS) remains NOT_FOUND as a public token system.",
+   "touch_or_pointer_target": {
+    "note": "Control heights, not a stated touch-target minimum.",
+    "source": "https://astryx.atmeta.com/docs/tokens",
+    "status": "partial",
+    "value": {
+     "control_heights_px": [
+      28,
+      32,
+      36
+     ],
+     "tokens": "--size-element-sm/md/lg"
+    }
+   },
+   "type_base": {
+    "source": "https://astryx.atmeta.com/docs/tokens",
+    "status": "verified",
+    "value": {
+     "base_px": 14,
+     "font_body": "Figtree",
+     "formula": "round(base * ratio^step)",
+     "ratio": 1.2
+    }
+   },
+   "type_scale": {
+    "source": "https://astryx.atmeta.com/docs/tokens",
+    "status": "verified",
+    "unit": "px equivalents of --font-size-4xs..5xl rem tokens",
+    "value": [
+     6,
+     7,
+     8,
+     10,
+     12,
+     14,
+     17,
+     20,
+     24,
+     29,
+     35,
+     42
+    ]
+   }
+  },
+  {
+   "breakpoints": {
+    "source": "https://carbondesignsystem.com/elements/2x-grid/overview/",
+    "status": "verified",
+    "value": {
+     "columns": "4 / 8 / 16 / 16 / 16",
+     "lg_px": 1056,
+     "max_px": 1584,
+     "md_px": 672,
+     "padding_px": 16,
+     "sm_px": 320,
+     "xlg_px": 1312
+    }
+   },
+   "contrast_rule": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "id": "ibm_carbon",
+   "licence": {
+    "note": "Apache-2.0 is third-party-attested; not stated on official pages opened.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "motion": {
+    "source": "https://carbondesignsystem.com/elements/motion/overview/",
+    "status": "verified",
+    "value": {
+     "durations_ms": [
+      70,
+      110,
+      150,
+      240,
+      400,
+      700
+     ],
+     "expressive_standard_easing": [
+      0.4,
+      0.14,
+      0.3,
+      1
+     ],
+     "productive_standard_easing": [
+      0.2,
+      0,
+      0.38,
+      0.9
+     ]
+    }
+   },
+   "name": "IBM Carbon Design System",
+   "official_url": "https://carbondesignsystem.com",
+   "radius_scale": {
+    "note": "No radius scale on official pages opened; 'Carbon is square' is third-party phrasing, NOT recorded as a value.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "spacing_base": {
+    "source": "https://carbondesignsystem.com/elements/spacing/overview/",
+    "status": "verified",
+    "unit": "px mini unit; scale uses multiples of 2, 4 and 8",
+    "value": 8
+   },
+   "spacing_scale": {
+    "source": "https://carbondesignsystem.com/elements/spacing/overview/",
+    "status": "verified",
+    "unit": "px ($spacing-01..13)",
+    "value": [
+     2,
+     4,
+     8,
+     12,
+     16,
+     24,
+     32,
+     40,
+     48,
+     64,
+     80,
+     96,
+     160
+    ]
+   },
+   "touch_or_pointer_target": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "type_base": {
+    "source": "https://carbondesignsystem.com/elements/typography/overview/",
+    "status": "verified",
+    "value": {
+     "body_productive_px": 14,
+     "font": "IBM Plex",
+     "formula": "Xn = Xn-1 + {INT[(n-2)/4] + 1} * 2",
+     "formula_start_px": 12
+    }
+   },
+   "type_scale": {
+    "source": "https://carbondesignsystem.com/elements/typography/overview/",
+    "status": "verified",
+    "unit": "px",
+    "value": [
+     12,
+     14,
+     16,
+     18,
+     20,
+     24,
+     28,
+     32,
+     36,
+     42,
+     48,
+     54,
+     60,
+     68,
+     76,
+     84,
+     92
+    ]
+   }
+  },
+  {
+   "breakpoints": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "contrast_rule": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "id": "atlassian",
+   "licence": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "motion": {
+    "note": "Not in the extracted portion of the official tokens file.",
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "name": "Atlassian Design System",
+   "official_url": "https://atlassian.design",
+   "radius_scale": {
+    "source": "https://atlassian.design/llms-tokens.txt",
+    "status": "verified",
+    "unit": "px (radius.xsmall..full; base radius.small=4)",
+    "value": [
+     2,
+     4,
+     6,
+     8,
+     12,
+     16,
+     9999
+    ]
+   },
+   "spacing_base": {
+    "source": "https://atlassian.design/llms-tokens.txt",
+    "status": "verified",
+    "unit": "px (space.100 = 8px is the stated base)",
+    "value": 8
+   },
+   "spacing_scale": {
+    "source": "https://atlassian.design/llms-tokens.txt",
+    "status": "verified",
+    "unit": "px (space.0..1000)",
+    "value": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     12,
+     16,
+     20,
+     24,
+     32,
+     40,
+     48,
+     64,
+     80
+    ]
+   },
+   "touch_or_pointer_target": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "type_base": {
+    "source": "https://atlassian.design/llms-tokens.txt",
+    "status": "partial",
+    "value": {
+     "note": "Official tokens file states: 'There are no font size tokens; font size can only be modified via the font shorthand property.' Body size value NOT_FOUND in that file."
+    }
+   },
+   "type_scale": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   }
+  },
+  {
+   "breakpoints": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "contrast_rule": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "id": "ant_design",
+   "licence": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   },
+   "motion": {
+    "note": "Duration scale is derived from motionUnit; explicit duration ladder NOT_FOUND.",
+    "source": "https://ant.design/docs/react/customize-theme",
+    "status": "partial",
+    "value": {
+     "easeInOut": [
+      0.645,
+      0.045,
+      0.355,
+      1
+     ],
+     "easeOut": [
+      0.215,
+      0.61,
+      0.355,
+      1
+     ],
+     "motionBase_s": 0,
+     "motionUnit_s": 0.1
+    }
+   },
+   "name": "Ant Design (Ant Group)",
+   "official_url": "https://ant.design",
+   "radius_scale": {
+    "note": "Seed value verified; derived ladder NOT_FOUND in extracted text.",
+    "source": "https://ant.design/docs/react/customize-theme",
+    "status": "partial",
+    "value": {
+     "borderRadius_seed_px": 6
+    }
+   },
+   "spacing_base": {
+    "source": "https://ant.design/docs/react/customize-theme",
+    "status": "verified",
+    "unit": "px (seed token sizeUnit=4, sizeStep=4)",
+    "value": 4
+   },
+   "spacing_scale": {
+    "source": "https://ant.design/docs/react/customize-theme",
+    "status": "partial",
+    "value": {
+     "derivation": "size tokens derived from sizeUnit x sizeStep; full numeric ladder NOT_FOUND in extracted official text"
+    }
+   },
+   "touch_or_pointer_target": {
+    "source": "https://ant.design/docs/react/customize-theme",
+    "status": "partial",
+    "value": {
+     "controlHeight_px": 32,
+     "note": "Default height of basic controls (buttons, inputs) - a control size, not a stated target minimum."
+    }
+   },
+   "type_base": {
+    "source": "https://ant.design/docs/react/customize-theme",
+    "status": "verified",
+    "value": {
+     "fontSize_px": 14,
+     "note": "seed token fontSize: 'The most widely used font size in the design system, from which the text gradient will be derived.'"
+    }
+   },
+   "type_scale": {
+    "source": null,
+    "status": "not_found",
+    "value": null
+   }
+  }
+ ],
+ "effects": {
+  "note": "Effects/materials layer, added 2026-12-26. Only official sources; values not published stay NOT_FOUND. Full detail: EFFECTS.md in this folder.",
+  "apple_hig": {
+   "materials_url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+   "liquid_glass_overview_url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass",
+   "adopting_liquid_glass_url": "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass",
+   "motion_url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+   "status": "verified",
+   "verified": [
+    "Liquid Glass variants regular/clear",
+    "clear over bright background: dark dimming layer 35% opacity",
+    "Liquid Glass is functional-layer only; do not use in content layer",
+    "standard materials ultraThin/thin/regular/thick (content layer)",
+    "vibrancy levels: label/secondary/tertiary/quaternary labels, fill/secondary/tertiary fills, one separator level; choose by semantic meaning, not colour",
+    "scroll edge effect enhances legibility under functional layer",
+    "motion: purposeful, brief/precise, cancelable; fades for relocation"
+   ],
+   "partial": [
+    "spring-centred motion / Reduce Motion tightening springs and replacing axis transitions with fades (canon accessibility entry, partial)"
+   ],
+   "not_found": [
+    "numeric blur radius for Liquid Glass / standard materials",
+    "numeric vibrancy opacity values per level",
+    "spring parameters (stiffness/damping numbers)"
+   ]
+  },
+  "google_material3": {
+   "elevation_url": "https://m3.material.io/styles/elevation/applying-elevation",
+   "status": "verified",
+   "verified": [
+    "six elevation levels 0,+1,+2,+3,+4,+5 with dp 0,1,3,6,8,12",
+    "elevation depicted by tonal difference, shadow, or scrim; surface/container colour roles not tied to elevation",
+    "shadows: less is more; smaller/sharper = closer, larger/softer = farther"
+   ],
+   "not_found": [
+    "per-level surface-tint opacity percentages on the official page opened"
+   ]
+  },
+  "microsoft_fluent2": {
+   "elevation_url": "https://fluent2.microsoft.design/elevation",
+   "status": "partial",
+   "verified": [
+    "shadow ramp named by blur: shadow2/4/8/16 (low ramp), shadow28/64 (high ramp); shadows combine key + ambient layers",
+    "cards/grid/list items at shadow4 class, dialogs at shadow64 class (official elevation page)"
+   ],
+   "partial": [
+    "Acrylic (translucent blur, transient surfaces only) and Mica — official material guidance exists (fluent2.microsoft.design/material, Microsoft Learn acrylic) but was not opened in this pass"
+   ],
+   "not_found": [
+    "acrylic blur/tint numeric recipe from an official page opened in this pass"
+   ]
+  },
+  "amazon_cloudscape": {
+   "status": "not_found",
+   "not_found": [
+    "materials/effects guidance not extracted in this pass"
+   ]
+  },
+  "meta_astryx": {
+   "status": "not_found",
+   "not_found": [
+    "materials/effects guidance not extracted in this pass"
+   ]
+  },
+  "ibm_carbon": {
+   "status": "not_found",
+   "not_found": [
+    "materials/effects guidance not extracted in this pass"
+   ]
+  },
+  "atlassian": {
+   "status": "not_found",
+   "not_found": [
+    "materials/effects guidance not extracted in this pass"
+   ]
+  },
+  "ant_design": {
+   "status": "not_found",
+   "not_found": [
+    "materials/effects guidance not extracted in this pass"
+   ]
+  }
+ }
+}

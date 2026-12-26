@@ -1,0 +1,863 @@
+[
+ {
+  "category": "石材",
+  "name": "大理石",
+  "papers": 200,
+  "image": "https://www.carraradistrict.it/wp-content/uploads/2025/12/1.jpg",
+  "link": "https://blender-materials.pages.dev/pages/marble.html"
+ },
+ {
+  "category": "石材",
+  "name": "花崗岩",
+  "papers": 200,
+  "image": "https://d300.paixin.com/thumbs/1730367/13186596/staff_1024.jpg?imageView2/2/w/500/h/360/format/webp/interlace/1/q/90/ignore-error/1",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "安山岩",
+  "papers": 200,
+  "image": "https://geologyscience.com/wp-content/uploads/2023/09/Andesite-2-1024x682.webp",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "玄武岩",
+  "papers": 200,
+  "image": "https://risources.richah.uk/resources/trailtrack/ai-generated-1786296699101-34a832af.jpg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "石灰岩",
+  "papers": 200,
+  "image": "https://rockidentifier.com/wiki-image/1080/82E5EFD7B4744A83A1219CBE8366CAEB.jpeg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "砂岩",
+  "papers": 200,
+  "image": "https://static.vecteezy.com/system/resources/thumbnails/071/473/181/small/a-close-up-of-a-rock-wall-with-a-lot-of-different-colors-free-photo.jpeg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "粘板岩",
+  "papers": 200,
+  "image": "https://static.vecteezy.com/system/resources/thumbnails/071/330/033/small/neutral-slate-rock-polished-seamless-surface-background-flat-lay-with-elegant-natural-details-photo.jpg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "トラバーチン",
+  "papers": 200,
+  "image": "https://www.marblefort.com/images/travertine-marble-kitchen.webp",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "黒曜石",
+  "papers": 200,
+  "image": "https://i.pinimg.com/originals/ac/47/f6/ac47f60673b5969032296d91caf2e80c.jpg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "珪岩",
+  "papers": 200,
+  "image": "https://bollerrocks.de/wp-content/uploads/2025/04/grosse-Natursteine-Quarzit-Trockenmauer-Hangbefestigung-Boeschungsstein.jpg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "片麻岩",
+  "papers": 200,
+  "image": "https://ts2.mm.bing.net/th?q=Gneiss%20Dedalo%20Stone",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "結晶片岩",
+  "papers": 200,
+  "image": "https://i.pinimg.com/originals/30/13/4e/30134e36c131a870e7ef7f3ace793035.jpg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "凝灰岩",
+  "papers": 200,
+  "image": "https://img.myloview.de/fototapeten/goreme-cappadocia-turkey-june-2-2019-rock-formation-and-ancient-caves-at-the-goreme-open-air-museum-400-256818204.jpg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "ドロマイト",
+  "papers": 200,
+  "image": "https://www.allcrystal.com/assets/images/2023/04/rough-dolomite-stone-on-granite-platform-x-no-credit-needed.jpg",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "ソープストーン",
+  "papers": 200,
+  "image": "https://www.virginiaplaces.org/geology/graphics/soapstoneslab.png",
+  "link": null
+ },
+ {
+  "category": "石材",
+  "name": "礫岩",
+  "papers": 200,
+  "image": "https://www.fossilicious.com/wp-content/uploads/2025/06/conglomerate.webp",
+  "link": null
+ },
+ {
+  "category": "化石",
+  "name": "化石",
+  "papers": 200,
+  "image": "https://cdn.shopify.com/s/files/1/0813/0741/files/ammonite-shell_grande.jpg?10213274705841356708",
+  "link": null
+ },
+ {
+  "category": "塗膜 (漆)",
+  "name": "漆",
+  "papers": 129,
+  "image": "https://cdn.shopify.com/s/files/1/0553/0461/8173/files/2_1197541b-979d-4b13-821d-d15618ed88a4_jpg.webp?v=1754914263",
+  "link": null
+ },
+ {
+  "category": "ガラス",
+  "name": "ガラス",
+  "papers": 130,
+  "image": "https://img.waimaoniu.net/4197/4197-202512151413304747.png",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・黒檀",
+  "papers": 26,
+  "image": "https://exotic-woods.com/wp-content/uploads/2023/01/Imported_0018_Ebony2CB2BW.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・白檀",
+  "papers": 49,
+  "image": "https://cdn.shopify.com/s/files/1/0835/2845/0290/files/Image_8_Sandalwood.webp?width=584",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・ポプラ",
+  "papers": 100,
+  "image": "https://stairssd.com/wp-content/uploads/2023/07/xaix_Poplar_wood_plank_white_background_ed67c55b-53fb-403c-8abf-64f9f2dfc206-480x480.png",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・オーク",
+  "papers": 100,
+  "image": "https://oaknvale.com/api/storage/objects/uploads/eab36f63-eb8b-47dc-8629-5c0074884c20",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・ウォールナット",
+  "papers": 24,
+  "image": "https://exotic-woods.com/wp-content/uploads/2023/08/Canva-Walnut-wood-banner-1.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・メープル",
+  "papers": 64,
+  "image": "https://static.vecteezy.com/system/resources/thumbnails/059/247/702/small/maple-texture-high-quality-seamless-wood-grain-for-modern-spaces-photo.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・チーク",
+  "papers": 100,
+  "image": "https://cdn.shopify.com/s/files/1/1597/3823/files/teak_wood_480x480.jpg?v=1684203362",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・マホガニー",
+  "papers": 57,
+  "image": "https://res.cloudinary.com/billionhands/image/upload/w_1200,h_627,f_jpg,g_auto,c_fill/v1762337012/items/t1dpwuwd36dhjc9ircri.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・カヤ",
+  "papers": 30,
+  "image": "https://www.madar.com/media/catalog/product/a/f/african_mahogany_wood.png",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・ローズウッド",
+  "papers": 48,
+  "image": "https://maccorp.co.jp/erhu/img/detail/rosewood.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・パイン",
+  "papers": 100,
+  "image": "https://oldtexaswood.com/eng/wp-content/uploads/2015/01/PineBackground.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・杉",
+  "papers": 89,
+  "image": "https://cdn11.bigcommerce.com/s-lo51rbr9w/images/stencil/1280x1280/c/sugi_img__20408.original.gif",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・ヒノキ",
+  "papers": 53,
+  "image": "https://www.architecturalplants.com/wp-content/uploads/2022/06/IMG_7402.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・ケヤキ",
+  "papers": 10,
+  "image": "https://cdn.webshopapp.com/shops/21919/files/374197754/zelkova-serrata-20-cm-20-ans.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・トウヒ",
+  "papers": 100,
+  "image": "https://hewn.com/wp-content/uploads/elementor/thumbs/northwestern-spruce-grade-rt8a1xik841bacmc972ye6tx13d5hezp219pjo7n6g.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・桜",
+  "papers": 98,
+  "image": "https://www.iwoodenterprises.com/wp-content/uploads/CHERRY-1x1-1.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・アッシュ",
+  "papers": 78,
+  "image": "https://www.curlymaple.com/v/vspfiles/photos/ASH08-2.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・ブナ",
+  "papers": 100,
+  "image": "https://www.hardwoodtimbersales.com/wp-content/uploads/2025/12/European-Beech-1030x687.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・バーチ",
+  "papers": 100,
+  "image": "https://static.vecteezy.com/system/resources/thumbnails/069/319/041/small/detailed-birch-wood-bark-texture-featuring-natural-fine-lines-and-realistic-rough-surface-details-free-photo.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・栗",
+  "papers": 100,
+  "image": "https://d132mt2yijm03y.cloudfront.net/wp-content/uploads/sites/13/2021/04/21202842/Earthen-Chestnut.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・ニレ",
+  "papers": 67,
+  "image": "https://www.wood-database.com/wp-content/uploads/rock-elm.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・桐",
+  "papers": 100,
+  "image": "https://stefanidiswood.gr/wp-content/uploads/2025/12/paulownia-blockboard1.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・竹",
+  "papers": 100,
+  "image": "https://images.stockcake.com/public/2/f/2/2f289ebd-366d-4311-a30b-be7f50334d1f_large/green-bamboo-stalks-stockcake.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・米松",
+  "papers": 67,
+  "image": "https://www.iwood.co.uk/Images/News/douglas-fir-1000px.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・カラマツ",
+  "papers": 100,
+  "image": "https://i.pinimg.com/originals/f1/60/f7/f160f7ab54f769f0775b1af90a544bd3.jpg",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・イペ",
+  "papers": 32,
+  "image": "https://holz-experten.com/wp-content/uploads/2026/06/Wenge-Holz-768x432.png",
+  "link": null
+ },
+ {
+  "category": "木材",
+  "name": "木材・ウェンジ",
+  "papers": 26,
+  "image": "https://aitextured.com/upload/iblock/3b7/gjyynlzlqx35ulk3gvxn3t5hwj1nd3n8/rusty-metal0070.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・鉄・鋼",
+  "papers": 100,
+  "image": "https://specfabservices.com/wp-content/uploads/2024/12/stainless-steel.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・ステンレス鋼",
+  "papers": 100,
+  "image": "https://www.conveyor-units.co.uk/wp-content/themes/simple-theme/images/aluminium.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・アルミニウム",
+  "papers": 100,
+  "image": "https://static.vecteezy.com/system/resources/thumbnails/054/426/395/small/oxidized-copper-texture-with-green-patina-and-rough-aged-details-photo.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・銅",
+  "papers": 100,
+  "image": "https://www.brothers59construction.com/images/fl/mat-brass.png",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・真鍮",
+  "papers": 100,
+  "image": "https://img.myloview.com/canvas-prints/a-backdrop-showcasing-the-texture-of-bronze-metal-700-418863594.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・青銅",
+  "papers": 100,
+  "image": "https://saltintl.com/wp-content/uploads/2022/08/Salt_Metalica_Titanium_PAY7BT_1300x2000_LR-600x1119.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・チタン",
+  "papers": 100,
+  "image": "https://site.cdnfile.io/www.puppetbuild.com/002a8758ce55faa3aefebbdda0360244.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・亜鉛",
+  "papers": 100,
+  "image": "https://www.b2constructors.com/wp-content/uploads/2024/06/concrete.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・コンクリート",
+  "papers": 100,
+  "image": "https://faerberstubn.at/wp-content/uploads/2020/02/31790.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・レンガ",
+  "papers": 100,
+  "image": "https://coohom-biz-sg-s3.coohom.com/ins/static/article/semi-polish-lappato-macro-1762137200129582800.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・セラミックタイル",
+  "papers": 100,
+  "image": "https://textur.gas-kvas.com/uploads/posts/2024-10/textur-gas-kvas-com-yo28-p-teksturi-gipsovaya-1.jpg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・石膏",
+  "papers": 100,
+  "image": "http://woodbinepaving.com/wp-content/uploads/2026/05/Asphalt-Maintenance-Tips-Blog-image-scaled.jpeg",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・アスファルト",
+  "papers": 100,
+  "image": "https://eu-images.contentstack.com/v3/assets/blt4a147f9e36f0754a/bltdc4c3772790c9031/65201b0f39d50c3cea4f06e7/carbon-fiber-frame-lg.jpg?width=960&auto=webp&quality=80&format=jpg&disable=upscale",
+  "link": null
+ },
+ {
+  "category": "建築材料",
+  "name": "建築材料・炭素繊維（CFRP）",
+  "papers": 100,
+  "image": "https://oss-vcg6.xpccdn.com/prod/demo/photo/no_water/HBPPRe5OzQ4tDW3-%E6%AF%9B%E7%9A%AE%E7%9A%84%E8%83%8C%E6%99%AF.jpg?uid=493&timestamp=1706637045&sign=fe13255f00ae80fe247a697de7ad7297&x-oss-process=style%2Fstock_photo_watermark",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・毛皮・毛",
+  "papers": 32,
+  "image": "https://img.myloview.com/posters/ivory-feathers-close-up-with-details-700-331705114.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・羽毛",
+  "papers": 100,
+  "image": "https://ideogram.ai/assets/image/balanced/response/bbPzScJuWFuLy6fg_I4jjA@2k",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・革",
+  "papers": 100,
+  "image": "https://cdn.displate.com/artwork/857x1200/2025-02-01/e191b7d9-3957-4d3c-8da9-94e2df365c3b.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・角",
+  "papers": 100,
+  "image": "https://www.outdoorlife.com/wp-content/uploads/2023/09/16/waterbuffalo.jpg?w=1250&h=824",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・水牛の角",
+  "papers": 18,
+  "image": "https://i.pinimg.com/originals/7a/25/be/7a25bea1c3a3f0ed68aae6c916b16f3c.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・骨",
+  "papers": 100,
+  "image": "https://static.vecteezy.com/system/resources/thumbnails/030/669/239/small/ivory-texture-high-quality-free-photo.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・象牙",
+  "papers": 36,
+  "image": "https://ideogram.ai/assets/image/balanced/response/mNJjKWWwVA6afuqSf00VRg@2k",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・絹",
+  "papers": 100,
+  "image": "https://www.onward-cashmere.com/uploads/bb-plugin/cache/merino-wool-banner_2000x.progressive.png-panorama.png",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・羊毛",
+  "papers": 100,
+  "image": "https://i.pinimg.com/474x/19/1c/30/191c3043ee3c94fb8d8d300acaeaa6ff.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・貝殻",
+  "papers": 100,
+  "image": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyMzczMTg0Ni9vcmlnaW5hbF9lMjA4OTJiOTg5OThlZTBhNjA1MTY1ZmFjMDY0MDUxNy5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjM2MDAsImhlaWdodCI6MzYwMCwiZml0IjoiaW5zaWRlIiwid2VpdG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0Ijo3NSIsInJvdGF0ZSI6bnVsbH19",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・蛇皮",
+  "papers": 24,
+  "image": "https://i.pinimg.com/originals/ac/07/af/ac07af7919438a156737a772f2c51307.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・魚の鱗",
+  "papers": 37,
+  "image": "https://35awards.com/photos_temp/sizes/1309/6545017_1000n.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・蝶の翅",
+  "papers": 33,
+  "image": "https://static.uglyhedgehog.com/upload/2013/7/12/thumb1-1373643313139-spider_s_web.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・蜘蛛の糸",
+  "papers": 100,
+  "image": "https://lp.thepapabear.com/ingredient-beeswax.jpg",
+  "link": null
+ },
+ {
+  "category": "動物",
+  "name": "動物・蜜蝋",
+  "papers": 100,
+  "image": "https://cdn.shopify.com/s/files/1/0706/5813/0070/files/rose_petals.png?v=1761653990",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・バラ（花弁）",
+  "papers": 100,
+  "image": "https://image.ganref.jp/photos/members/hamutaro8686/MDAwMDA1NDA3Mg_MC45Mzc0NDAwMCAxNzc4Nzk1ODQz_OTYzMjc3_3.jpg",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・桜（花弁）",
+  "papers": 12,
+  "image": "https://img.goodfon.com/original/2048x1365/6/25/tyulpan-cvetok-lepestki-2104.jpg",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・チューリップ（花弁）",
+  "papers": 31,
+  "image": "https://pkjcevljwhrjwpswgpkp.supabase.co/storage/v1/object/public/fragrance-images/notes-dark/lily.webp",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・ユリ（花弁）",
+  "papers": 57,
+  "image": "https://static.vecteezy.com/system/resources/thumbnails/074/240/991/small/closeup-of-a-vibrant-green-sunflower-bud-with-bright-yellow-petals-unfurling-against-a-soft-yellow-background-photo.jpg",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・ヒマワリ（花弁）",
+  "papers": 18,
+  "image": "https://i.pinimg.com/originals/77/3b/a3/773ba3620d9c75572707acb0b0e3281c.jpg",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・アジサイ",
+  "papers": 52,
+  "image": "https://static.vecteezy.com/system/resources/thumbnails/067/650/424/small/orange-pink-purple-rose-petals-background-soft-light-dew-drops-photo.jpg",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・花弁（一般）",
+  "papers": 100,
+  "image": "https://pagebuilder-images-bucket.s3.amazonaws.com/uploads/2e2b85c5-1b76-4e74-8e39-c82749386c53/73d3ccd0-23a9-4b51-bd7a-24ddc75b2778_macro-texture-photography.jpg",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・葉（一般）",
+  "papers": 100,
+  "image": "https://substackcdn.com/image/fetch/$s_!1E3V!,w_848,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7decac34-b5d1-4de5-9b51-7ee332eb3271_2100x1500.heic",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・カエデ（葉）",
+  "papers": 62,
+  "image": "https://cdn.myportfolio.com/80b6a1a9-9561-42a9-8ad8-642d311f1f55/3156e193-3256-408e-9af5-891558ab393b_rw_1920.jpg?h=adfe4a001442a652d619743efb2b574b",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・イチョウ（葉）",
+  "papers": 100,
+  "image": "https://images.squarespace-cdn.com/content/v1/5e39824b84a6911395d8d64f/1682603748564-8BYLP72NQMRZ3VIRGTGQ/Screenshot+2023-04-27+at+9.41.17+AM.png?format=750w",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・樹皮",
+  "papers": 100,
+  "image": "https://www.t3.de/wp-content/uploads/2026/06/moos_test_4.webp",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・苔",
+  "papers": 100,
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Nelumbo_July_2011-3.jpg",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・ハス",
+  "papers": 100,
+  "image": "https://scntmix.com/images/notes/pine-needles.webp",
+  "link": null
+ },
+ {
+  "category": "花・植物",
+  "name": "花・植物・松葉",
+  "papers": 100,
+  "image": "https://i.pinimg.com/originals/59/d5/a1/59d5a1f8c860adbebff6439381629233.jpg",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・瑪瑙",
+  "papers": 100,
+  "image": "https://www.astronymero.com/img/uploads/articles/1162/most-useful-crystals-for-energy-70.webp",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・黄水晶",
+  "papers": 83,
+  "image": "https://i.pinimg.com/originals/34/c6/c5/34c6c550f5455d00d9ecb762ccbccdd1.jpg",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・蛍石",
+  "papers": 100,
+  "image": "https://cdn.shopify.com/s/files/1/0819/8337/3638/files/malachit.png?v=1775770452",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・マラカイト",
+  "papers": 100,
+  "image": "https://cdn.shopify.com/s/files/1/0341/0722/8297/products/Hematite-Tumbled-Stone6.jpg?v=1622254543",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ヘマタイト",
+  "papers": 99,
+  "image": "https://cdn.earthwonders.com/processed/resized/azurite-f11e65db-bdc1-41e4-af99-6ad16e28d511_large.webp",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・アズライト",
+  "papers": 100,
+  "image": "https://gemsofindonesia.com/storage/blog/what-is-jasper-identification-origin-and-buying-guide-2.webp",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ジャスパー",
+  "papers": 21,
+  "image": "https://novayaworld.pl/images/onyks.jpg",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・オニキス",
+  "papers": 15,
+  "image": "https://urbanjoy.online/wp-content/uploads/2026/08/carnelian.png#577",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・カーネリアン",
+  "papers": 90,
+  "image": "https://cdn.prod.website-files.com/68aa84006ad4f755e3a68f6d/6961573a53c548f6350ef22c_Zircon%20-%20Real-p-500.png",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ジルコン",
+  "papers": 32,
+  "image": "https://cdn.earthwonders.com/processed/resized/kunzite-from-afghanistan-0507f5ab-3b83-4f45-bfe2-382b58ee4899_large.webp",
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・クンツァイト",
+  "papers": 38,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・アイオライト",
+  "papers": 33,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ルビー",
+  "papers": 100,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・サファイア",
+  "papers": 100,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・トパーズ",
+  "papers": 41,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ダイヤモンド",
+  "papers": 100,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・アメジスト",
+  "papers": 83,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ラピスラズリ",
+  "papers": 100,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・エメラルド",
+  "papers": 100,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・アクアマリン",
+  "papers": 32,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・水晶",
+  "papers": 47,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ガーネット",
+  "papers": 52,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・オパール",
+  "papers": 92,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・硬玉",
+  "papers": 44,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・軟玉",
+  "papers": 52,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・トルコ石",
+  "papers": 71,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ペリドット",
+  "papers": 10,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・タンザナイト",
+  "papers": 20,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・アレキサンドライト",
+  "papers": 37,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・スピネル",
+  "papers": 100,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・トルマリン",
+  "papers": 100,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・ムーンストーン",
+  "papers": 10,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・琥珀",
+  "papers": 100,
+  "image": null,
+  "link": null
+ },
+ {
+  "category": "宝石",
+  "name": "宝石・真珠",
+  "papers": 100,
+  "image": null,
+  "link": null
+ }
+]

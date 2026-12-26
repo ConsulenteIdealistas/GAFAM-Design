@@ -1,0 +1,26 @@
+:root {
+  --color-text: #111111;
+  --color-surface: #ffffff;
+  --space-4: 16px;
+}
+.card {
+  padding: 16px;
+  margin: 8px 24px;
+  gap: 12px;
+  border-radius: 8px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  font-size: 16px;
+  line-height: 1.5;
+  transition-duration: 150ms;
+}
+button.primary {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text);
+  background: var(--color-surface);
+}

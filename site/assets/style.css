@@ -1,0 +1,111 @@
+/* Blender Materials — themed site styles.
+   Canon: ../canon/ (CONSENSUS.md rules + EFFECTS.md materials layer).
+   Margin/padding/gap literals exist ONLY inside the GENERATED-LAYOUT
+   block (from layout_tokens.json via tools/set_layout.py). Everywhere
+   else: var(--...) only. Colours/effects are tokens in the theme
+   blocks; component rules use var(--...) only (DC-HEX-01). */
+
+/* GENERATED-LAYOUT-START (set_layout.py — do not edit by hand) */
+:root{
+ --page-margin:24px; --page-margin-mobile:16px; --section-gap:32px; --card-gap:16px; --card-padding:16px; --header-gap:8px; --section-padding:16px;
+ --space-0:0px; --space-2:2px; --space-4:4px; --space-6:6px; --space-8:8px; --space-12:12px; --space-16:16px; --space-20:20px; --space-24:24px; --space-32:32px; --space-48:48px;
+}
+/* GENERATED-LAYOUT-END */
+
+/* THEME-TOKENS-START */
+:root{
+ --bg:#f8f9fa; --surface:#ffffff; --surface2:#eef1f4;
+ --ink:#1f1f1f; --ink2:#5f6368; --ink3:#80868b;
+ --acc:#0b57d0; --btn:#0b57d0; --on-acc:#ffffff;
+ --tonal:#d3e3fd; --tonal-ink:#0842a0; --line:#dadce0;
+ --glass:rgba(248,249,250,0.82); --blur:12px; --sat:150%;
+ --shadow:0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+ --shadow-head:0 1px 2px rgba(60,64,67,0.3);
+ --shadow-seg:none;
+ --radius-card:16px; --radius-sm:8px;
+ --fs-body:17px; --fs-title:34px; --fs-heading:24px; --fs-card:17px; --fs-sub:14px; --fs-meta:13px; --fs-chip:14px;
+ --dur:165ms; --ease:cubic-bezier(0.2, 0, 0, 1);
+}
+:root[data-theme="apple"]{
+ --bg:#f5f5f7; --surface:#ffffff; --surface2:#e8e8ed;
+ --ink:#1d1d1f; --ink2:#6e6e73; --ink3:rgba(60,60,67,0.4);
+ --acc:#0066cc; --btn:#0071e3; --on-acc:#ffffff;
+ --tonal:#e8e8ed; --tonal-ink:#1d1d1f; --line:rgba(0,0,0,0.08);
+ --glass:rgba(251,251,253,0.72); --blur:20px; --sat:180%;
+ --shadow:none;
+ --shadow-head:0 1px 0 rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+ --shadow-seg:0 1px 3px rgba(0,0,0,0.12);
+ --radius-card:18px; --radius-sm:12px;
+ --dur:250ms; --ease:cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* THEME-TOKENS-END */
+
+*{box-sizing:border-box}
+body{margin:var(--space-0);font-family:-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs-body);line-height:1.5}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Functional layer (navigation/controls). Apple theme: Liquid Glass
+   regular variant as a web translation — translucent + backdrop blur,
+   used ONLY here and in .controls, never on content cards
+   (HIG Materials: don't use Liquid Glass in the content layer).
+   GAFAM theme: Material top app bar at rest, elevation on scroll. */
+.site-head{position:sticky;top:var(--space-0);z-index:10;background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));border-bottom:1px solid var(--line);transition:box-shadow var(--dur) var(--ease)}
+.site-head.scrolled{box-shadow:var(--shadow-head)}
+.head-in{max-width:1080px;margin-inline:auto;padding:var(--space-12) var(--page-margin);display:flex;flex-wrap:wrap;gap:var(--header-gap);align-items:center}
+.brand{margin-inline-end:auto}
+h1{font-size:var(--fs-title);line-height:1.2;letter-spacing:-0.02em;font-weight:700;margin:var(--space-0)}
+.subtitle{color:var(--ink2);font-size:var(--fs-sub);margin:var(--space-0)}
+.themeswitch{display:flex;gap:var(--space-2);background:var(--surface2);border-radius:999px;padding:var(--space-2)}
+.themeswitch button{min-height:44px;padding:var(--space-8) var(--space-16);border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:var(--fs-chip);cursor:pointer;transition:background-color var(--dur) var(--ease), color var(--dur) var(--ease)}
+.themeswitch button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc)}
+:root[data-theme="apple"] .themeswitch button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-seg)}
+.margin-setting{display:flex;flex-wrap:wrap;gap:var(--header-gap);align-items:center;font-size:var(--fs-chip)}
+.margin-setting input[type="number"]{width:96px;min-height:44px;padding:var(--space-8);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font-size:var(--fs-chip)}
+.msg{color:var(--acc);font-size:var(--fs-meta)}
+
+main{max-width:1080px;margin-inline:auto;padding:var(--section-gap) var(--page-margin) var(--space-48)}
+.controls{display:flex;flex-wrap:wrap;gap:var(--header-gap);align-items:center;margin:var(--space-0) var(--space-0) var(--section-gap)}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:var(--header-gap);background:var(--surface2);border-radius:999px;padding:var(--space-0) var(--space-16);min-height:52px}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font-size:var(--fs-body);min-height:52px;outline:none}
+.count{color:var(--ink2);font-size:var(--fs-meta)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--header-gap);margin:var(--space-0) var(--space-0) var(--section-gap)}
+.chip{min-height:44px;display:inline-flex;align-items:center;padding:var(--space-8) var(--space-16);border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:var(--fs-chip);cursor:pointer;transition:background-color var(--dur) var(--ease), color var(--dur) var(--ease)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+/* Apple theme: category selector becomes a segmented control
+   (grey track, white pill, hairline) — HIG pattern, [judgment]. */
+:root[data-theme="apple"] .chips{background:var(--surface2);border-radius:999px;padding:var(--space-2);gap:var(--space-2)}
+:root[data-theme="apple"] .chip{border-color:transparent;background:transparent}
+:root[data-theme="apple"] .chip[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-seg)}
+
+section{margin:var(--space-0) var(--space-0) var(--section-gap)}
+h2{font-size:var(--fs-heading);line-height:1.3;margin:var(--space-0) var(--space-0) var(--space-16);display:flex;align-items:baseline;gap:var(--header-gap)}
+h2 .h2-name{border-left:4px solid var(--acc);padding-left:var(--space-12)}
+h2 .count{font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--card-gap)}
+
+/* Content layer. Standard materials only (Apple theme: opaque white
+   on grouped grey, hairline, no glass, no shadow). GAFAM theme:
+   Material elevation level +1 (shadow) at rest, +2 class on hover. */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:var(--card-padding);display:flex;flex-direction:column;gap:var(--space-8);box-shadow:var(--shadow);transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease)}
+.card:hover{transform:translateY(-2px)}
+.thumb{border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:16/9;background:var(--surface2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.initial{display:flex;align-items:center;justify-content:center;height:100%;font-size:var(--fs-heading);color:var(--ink3);background:var(--surface2)}
+.card b{font-size:var(--fs-card);line-height:1.4}
+.meta{color:var(--ink2);font-size:var(--fs-meta)}
+.tag{align-self:flex-start;background:var(--tonal);color:var(--tonal-ink);border-radius:999px;padding:var(--space-2) var(--space-8);font-size:var(--fs-meta)}
+.go{margin-top:auto;min-height:44px;display:flex;align-items:center;color:var(--acc);font-size:var(--fs-meta);text-decoration:none}
+footer{max-width:1080px;margin-inline:auto;padding:var(--space-16) var(--page-margin);color:var(--ink2);font-size:var(--fs-meta)}
+
+@media (max-width:672px){
+ .head-in{padding-inline:var(--page-margin-mobile)}
+ main{padding-inline:var(--page-margin-mobile)}
+ footer{padding-inline:var(--page-margin-mobile)}
+}
+/* HIG Motion: under Reduce Motion, replace movement with fades and
+   drop transforms (canon EFFECTS.md, Apple motion — partial). */
+@media (prefers-reduced-motion: reduce){
+ .card{transition-property:opacity}
+ .card:hover{transform:none}
+ .chip,.themeswitch button,.site-head{transition-property:opacity}
+}
