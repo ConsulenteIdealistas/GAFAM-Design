@@ -55,7 +55,7 @@ from 290/289/318 because the new composition adds declarations;
 both verifiers still agree exactly, Floor 0 / Reflex 0,
 unchecked=0. Updated again for §11: totals 381/381/423 and the
 manifest grew to 22 pairs; `assets/fonts.css` has since joined
-the checked set at total=1230, PASS — see §11.)
+the checked set at total=1230, PASS — see §11; that fonts.css figure is superseded by the Phase 1.5 true-subset build, fonts.css total=20 — see §11 A4.)
 
 Python and TypeScript verifiers agree exactly on both themes.
 All 22 declared contrast pairs pass WCAG ≥4.5:1 (labelled WCAG, not
@@ -447,11 +447,71 @@ through the GitHub web UI upload.
   site/tools/build_fonts.py,
   site/assets/fonts/OFL-noto-serif-jp.txt,
   site/assets/fonts/OFL-noto-sans-jp.txt.
-- **Phase 2 (pending):** the 205 woff2 binaries via GitHub web
-  UI upload into `site/assets/fonts/noto-serif-jp/` (25 files)
-  and `site/assets/fonts/noto-sans-jp/` (180 files).
+- **Phase 2 (pending):** the woff2 binaries via GitHub web UI
+  upload — **4 files** after the Phase 1.5 rebuild (§11 A4):
+  `site/assets/fonts/noto-serif-jp/noto-serif-jp-700.woff2` (1)
+  and `site/assets/fonts/noto-sans-jp/noto-sans-jp-{400,600,700}.woff2`
+  (3). (The original Phase 2 figure — 205 files, 25 + 180 — is
+  superseded; see A4.)
 - Between the phases the live site references woff2 files that
   are not in the repository yet; every @font-face load fails
   soft and the pages render in the system fallback stacks —
   degraded typography, not a broken page (index.html already
   behaved this way before fonts.css existed).
+
+### A4. Phase 1.5 — true subsets, one file per weight (2026-12-27)
+
+The A3 payload (Fontsource subset-intersection) was measured at
+**205 woff2 files / 2,543,268 bytes** — impractical to upload
+through the GitHub web UI, which is the only binary route (§11
+Push). A3's figures above stand as the record of that build;
+this subsection supersedes them.
+
+- **Method:** `site/tools/build_fonts.py` rewritten. It downloads
+  the official full variable fonts from the google/fonts
+  repository — exact source URLs:
+  `https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf`
+  (9,589,900 bytes) and
+  `https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/NotoSerifJP%5Bwght%5D.ttf`
+  (13,574,352 bytes) — pins the `wght` axis with
+  fontTools.varLib.instancer, and subsets with fontTools
+  (pyftsubset engine) to woff2: exactly **one file per
+  (family, weight)**.
+- **Character set:** the measured page sets (sans 262 / serif 57,
+  same extraction as A3) UNION a recorded basic set (ASCII
+  printable U+0020–U+007E; Japanese punctuation U+30FB ・,
+  U+3001 、, U+3002 。, U+300C–U+300F 「」『』, U+FF08/U+FF09
+  （）, U+3010/U+3011 【】, U+301C 〜, U+2026 …, U+2015 ―;
+  U+3000 full-width space; U+FF5E ～) UNION the UI-string
+  characters extracted by script from `src/app.ts` literals
+  (65 chars). Required sets: **sans 331 chars, serif 162 chars**
+  (one control character — newline, layout not a glyph — was
+  excluded from the sans set and counted, not silently dropped).
+- **Glyph coverage, verified by script (fontTools cmap check on
+  each output file):** serif total=162 checked=162 unchecked=0;
+  sans total=331 checked=331 unchecked=0 (all three weights).
+  No missing glyphs.
+- **Payload (supersedes A3): 4 woff2 files, 814,412 bytes
+  (795.3 KiB) total** — `noto-serif-jp-700.woff2` 130,664;
+  `noto-sans-jp-400.woff2` 227,332; `noto-sans-jp-600.woff2`
+  227,244; `noto-sans-jp-700.woff2` 229,172. That is 201 fewer
+  files and 1,728,856 fewer bytes than the A3 build.
+  `assets/fonts.css` regenerated: 4 @font-face rules, no
+  unicode-range splitting.
+- **Re-verification of the final tree (actual runs,
+  2026-12-27):** both verifiers PASS with identical numbers —
+  gafam total=381, apple total=381, style.css total=423
+  (each run with `site/contrast_pairs.json`, the established
+  invocation; unchanged from §11), and fonts.css standalone
+  total=20 (down from 1230: 205 @font-face rules became 4),
+  all checked, unchecked=0, Floor 0 / Reflex 0. Self-tests
+  unchanged: Python 14/14, TS 11/11. Content parity unchanged:
+  123 cards (9 features + 114 rows) / 9 sections / 99 `<img>`.
+  Margin literal scan: violations=0 (style.css untouched
+  this round).
+- **Push (Phase 1.5):** text only — REPORT.md, site/README.md,
+  site/assets/fonts.css, site/tools/build_fonts.py. The 4 woff2
+  files are the new Phase 2 upload list above; the remote still
+  holds only the two OFL texts under `site/assets/fonts/`, and
+  the local 205-file subset directories were replaced by the
+  4 true-subset files (the 205 were never pushed).

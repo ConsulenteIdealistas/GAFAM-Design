@@ -1,32 +1,53 @@
 #!/usr/bin/env python3
-"""build_fonts.py — self-host the site's webfonts from Fontsource.
+"""build_fonts.py — self-host the site's webfonts as true subsets.
 
 Fonts (both SIL Open Font License 1.1; licence verified from the
-google/fonts repository metadata + OFL.txt — see ../REPORT.md §11):
+google/fonts repository metadata + OFL.txt — see ../../REPORT.md
+section 11):
   - "Noto Serif JP" 700 — display serif (hero / feature / headings,
     apple theme via --font-display)
   - "Noto Sans JP" 400/600/700 — body / UI sans (both themes)
 
-Source: Fontsource v6 files via jsDelivr
-  CSS: https://cdn.jsdelivr.net/fontsource/css/<id>@latest/<weight>.css
-  woff2: the absolute URLs inside that CSS (version-pinned by
-  Fontsource itself, e.g. fontsource/fonts/<id>@6.0.0/...).
+Method (supersedes the Fontsource subset-intersection build of
+2026-12-27, which produced 205 woff2 files / 2,543,268 bytes —
+impractical to upload through the GitHub web UI):
+  1. Download the official full variable fonts from the google/fonts
+     repository (cached under tools/.font-src-cache/, not shipped):
+       NotoSansJP[wght].ttf
+         https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf
+       NotoSerifJP[wght].ttf
+         https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/NotoSerifJP%5Bwght%5D.ttf
+  2. Pin the wght axis at the needed weight
+     (fontTools.varLib.instancer).
+  3. Subset with fontTools (pyftsubset engine) to the required
+     character set and save as woff2 — exactly ONE file per
+     (family, weight): 4 files total.
 
-Fontsource splits Japanese coverage into ~120 unicode-range subsets
-per weight. Shipping all of them would be several MB per weight, so
-this script keeps only the subsets whose unicode-range intersects
-the characters the page actually renders in that family:
-  - serif set: text of .display, .feat-name, .h2-name in index.html
-  - sans set:  all text in index.html
-The 'latin' subset is always kept (ASCII / eyebrow / numerals).
-Characters outside the kept subsets fall back to the system fonts in
-the CSS stacks — re-run this script after items.json changes to
-refresh coverage. The OFL texts (from the google/fonts repository)
-are written next to the files, as OFL redistribution requires the
-licence to accompany the fonts.
+Required character set, per role:
+  - the measured page set (same extraction as the previous build:
+    sans = all text rendered by index.html; serif = text of
+    .display / .feat-name / .h2-name + "No.0123456789 ")
+  - UNION a recorded basic set: ASCII printable (U+0020-U+007E),
+    Japanese punctuation (see BASIC_EXTRA below), full-width
+    space U+3000, full-width tilde U+FF5E
+  - UNION the characters used by the site's UI strings (string
+    literals in src/app.ts; index.html text is already in the page
+    sets)
 
-Outputs: assets/fonts/<family-id>/*.woff2, assets/fonts/OFL-*.txt,
-assets/fonts.css (@font-face rules with local relative URLs).
+After subsetting, every output file is verified with fontTools:
+each required character for its role must have a glyph in the
+file's cmap. The check prints total/checked/unchecked and the
+build FAILS (exit 1) if any glyph is missing.
+
+The OFL texts (from the google/fonts repository) are written next
+to the files, as OFL redistribution requires the licence to
+accompany the fonts. Characters outside the subset fall back to
+the system fonts in the CSS stacks — re-run this script after
+items.json changes to refresh coverage.
+
+Outputs: assets/fonts/<family-id>/<family-id>-<weight>.woff2,
+assets/fonts/OFL-*.txt, assets/fonts.css (one @font-face per
+family/weight, font-display: swap, local relative URLs).
 """
 import html as htmlmod
 import re
@@ -38,12 +59,17 @@ HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
 ASSETS = SITE / "assets"
 FONTS_DIR = ASSETS / "fonts"
-UA = {"User-Agent": "gafam-design-build-fonts/1.0"}
+CACHE = HERE / ".font-src-cache"
+UA = {"User-Agent": "gafam-design-build-fonts/2.0"}
 
 FAMILIES = [
-    # (fontsource id, css family name, weights, char-set kind)
-    ("noto-serif-jp", "Noto Serif JP", [700], "serif"),
-    ("noto-sans-jp", "Noto Sans JP", [400, 600, 700], "sans"),
+    # (file id, css family name, weights, char-set kind, source url)
+    ("noto-serif-jp", "Noto Serif JP", [700], "serif",
+     "https://raw.githubusercontent.com/google/fonts/main/ofl/"
+     "notoserifjp/NotoSerifJP%5Bwght%5D.ttf"),
+    ("noto-sans-jp", "Noto Sans JP", [400, 600, 700], "sans",
+     "https://raw.githubusercontent.com/google/fonts/main/ofl/"
+     "notosansjp/NotoSansJP%5Bwght%5D.ttf"),
 ]
 OFL_URLS = {
     "OFL-noto-serif-jp.txt":
@@ -51,6 +77,20 @@ OFL_URLS = {
     "OFL-noto-sans-jp.txt":
         "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt",
 }
+
+# Recorded basic set beyond ASCII printable:
+# U+30FB KATAKANA MIDDLE DOT, U+3001 IDEOGRAPHIC COMMA,
+# U+3002 IDEOGRAPHIC FULL STOP, U+300C/U+300D corner brackets,
+# U+300E/U+300F double corner brackets, U+FF08/U+FF09 fullwidth
+# parentheses, U+3010/U+3011 black lenticular brackets,
+# U+301C WAVE DASH, U+2026 HORIZONTAL ELLIPSIS,
+# U+2015 HORIZONTAL BAR, U+3000 IDEOGRAPHIC SPACE,
+# U+FF5E FULLWIDTH TILDE
+BASIC_EXTRA = "".join(chr(cp) for cp in (
+    0x30FB, 0x3001, 0x3002, 0x300C, 0x300D, 0x300E, 0x300F,
+    0xFF08, 0xFF09, 0x3010, 0x3011, 0x301C, 0x2026, 0x2015,
+    0x3000, 0xFF5E))
+BASIC = {chr(cp) for cp in range(0x20, 0x7F)} | set(BASIC_EXTRA)
 
 
 def fetch(url):
@@ -77,93 +117,133 @@ def char_sets(index_html):
     return sans, serif
 
 
-def parse_range(spec):
-    """unicode-range spec -> list of (lo, hi) codepoint ranges."""
-    out = []
-    for tok in spec.split(","):
-        tok = tok.strip().upper().removeprefix("U+")
-        if not tok:
-            continue
-        if "?" in tok:  # wildcard nibble(s): U+4?? -> 0x400-0x4FF
-            lo = int(tok.replace("?", "0"), 16)
-            hi = int(tok.replace("?", "F"), 16)
-            out.append((lo, hi))
-        elif "-" in tok:
-            a, b = tok.split("-", 1)
-            out.append((int(a, 16), int(b, 16)))
-        else:
-            out.append((int(tok, 16), int(tok, 16)))
-    return out
+def ui_chars():
+    """Characters used by UI strings in src/app.ts (string literals)."""
+    src = (SITE / "src" / "app.ts").read_text(encoding="utf-8")
+    chars = set()
+    for m in re.finditer(r'"([^"\n]*)"|\'([^\'\n]*)\'|`([^`]*)`', src):
+        chars |= set(next(g for g in m.groups() if g is not None))
+    return chars
 
 
-def intersects(ranges, chars):
-    cps = {ord(c) for c in chars}
-    return any(lo <= cp <= hi for cp in cps for lo, hi in ranges)
+def subset_font(src_path, weight, chars, out_path):
+    """Pin wght, subset to chars, save woff2; return byte size."""
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+
+    font = TTFont(str(src_path))
+    instantiateVariableFont(font, {"wght": weight}, inplace=True)
+    opts = subset.Options(
+        flavor="woff2",
+        layout_features=["*"],
+        name_IDs=["*"],
+        notdef_glyph=True,
+        notdef_outline=True,
+        recommended_glyphs=True,
+    )
+    ss = subset.Subsetter(options=opts)
+    ss.populate(text="".join(sorted(chars)))
+    ss.subset(font)
+    font.save(str(out_path))
+    return out_path.stat().st_size
+
+
+def check_coverage(path, required):
+    """(total, checked, missing) of required chars against the cmap."""
+    from fontTools.ttLib import TTFont
+    font = TTFont(str(path))
+    cmap = font.getBestCmap()
+    missing = sorted(c for c in required if ord(c) not in cmap)
+    return len(required), len(required) - len(missing), missing
 
 
 def main():
     index_html = (SITE / "index.html").read_text(encoding="utf-8")
-    sans_chars, serif_chars = char_sets(index_html)
-    charsets = {"sans": sans_chars, "serif": serif_chars}
-    print(f"rendered chars: sans={len(sans_chars)} serif={len(serif_chars)}")
+    page_sans, page_serif = char_sets(index_html)
+    ui = ui_chars()
+    common = BASIC | ui
+    # Control characters (newline/tab from HTML formatting and
+    # app.ts template literals) are layout, not rendered glyphs —
+    # no font maps them in its cmap, so they are excluded from the
+    # required set (and counted here, not silently dropped).
+    def renderable(chars):
+        kept = {c for c in chars if 0x20 <= ord(c) and not 0x7F <= ord(c) <= 0x9F}
+        return kept, len(chars) - len(kept)
 
+    sans_req, dropped_s = renderable(page_sans | common)
+    serif_req, dropped_r = renderable(page_serif | common)
+    required = {"sans": sans_req, "serif": serif_req}
+    print(f"control chars excluded (not glyphs): "
+          f"sans={dropped_s} serif={dropped_r}")
+    print(f"page chars: sans={len(page_sans)} serif={len(page_serif)}")
+    print(f"basic set={len(BASIC)} ui chars (app.ts literals)={len(ui)}")
+    print(f"required: sans={len(required['sans'])} "
+          f"serif={len(required['serif'])}")
+
+    CACHE.mkdir(exist_ok=True)
     FONTS_DIR.mkdir(exist_ok=True)
     css_blocks = []
     total_bytes = 0
     total_files = 0
-    for fid, fname, weights, kind in FAMILIES:
+    failures = 0
+    for fid, fname, weights, kind, url in FAMILIES:
+        src_name = (url.rsplit("/", 1)[1]
+                    .replace("%5B", "[").replace("%5D", "]"))
+        src_path = CACHE / src_name
+        if not src_path.exists():
+            src_path.write_bytes(fetch(url))
+            print(f"downloaded source: {src_name} "
+                  f"({src_path.stat().st_size} bytes)")
         fam_dir = FONTS_DIR / fid
         fam_dir.mkdir(exist_ok=True)
-        chars = charsets[kind]
+        # drop the previous build's many-small-subsets files
+        for old in fam_dir.glob("*.woff2"):
+            old.unlink()
+        chars = required[kind]
         for weight in weights:
-            css_url = f"https://cdn.jsdelivr.net/fontsource/css/{fid}@latest/{weight}.css"
-            css = fetch(css_url).decode("utf-8")
-            blocks = re.findall(r"@font-face\s*\{(.*?)\}", css, flags=re.S)
-            kept = skipped = kept_bytes = 0
-            for block in blocks:
-                url = re.search(r"url\((https://[^)]+\.woff2)\)", block).group(1)
-                base = url.rsplit("/", 1)[1]
-                subset = base.split("-")[0]
-                m = re.search(r"unicode-range:\s*([^;]+);", block)
-                ranges = parse_range(m.group(1)) if m else []
-                if subset != "latin" and not intersects(ranges, chars):
-                    skipped += 1
-                    continue
-                data = fetch(url)
-                (fam_dir / base).write_bytes(data)
-                kept += 1
-                kept_bytes += len(data)
-                rng = m.group(1).strip() if m else ""
-                css_blocks.append(
-                    "@font-face{\n"
-                    f" font-family:\"{fname}\";\n"
-                    " font-style:normal;\n"
-                    f" font-weight:{weight};\n"
-                    " font-display:swap;\n"
-                    f" src:url(\"fonts/{fid}/{base}\") format(\"woff2\");\n"
-                    + (f" unicode-range:{rng};\n" if rng else "")
-                    + "}")
-            print(f"{fid} {weight}: kept {kept}/{kept + skipped} subsets, "
-                  f"{kept_bytes} bytes")
-            total_bytes += kept_bytes
-            total_files += kept
+            out_name = f"{fid}-{weight}.woff2"
+            out_path = fam_dir / out_name
+            size = subset_font(src_path, weight, chars, out_path)
+            total, checked, missing = check_coverage(out_path, chars)
+            status = "OK" if not missing else "MISSING: " + "".join(missing)
+            print(f"{out_name}: {size} bytes; cmap coverage "
+                  f"total={total} checked={checked} "
+                  f"unchecked={total - checked} [{status}]")
+            if missing:
+                failures += 1
+            total_bytes += size
+            total_files += 1
+            css_blocks.append(
+                "@font-face{\n"
+                f" font-family:\"{fname}\";\n"
+                " font-style:normal;\n"
+                f" font-weight:{weight};\n"
+                " font-display:swap;\n"
+                f" src:url(\"fonts/{fid}/{out_name}\") format(\"woff2\");\n"
+                "}")
 
-    for name, url in OFL_URLS.items():
-        (FONTS_DIR / name).write_bytes(fetch(url))
+    for name, ofl_url in OFL_URLS.items():
+        (FONTS_DIR / name).write_bytes(fetch(ofl_url))
         print(f"licence written: assets/fonts/{name}")
 
     header = (
         "/* Self-hosted webfonts — generated by tools/build_fonts.py.\n"
         "   Noto Serif JP / Noto Sans JP, SIL Open Font License 1.1\n"
         "   (licence texts: fonts/OFL-noto-serif-jp.txt,\n"
-        "   fonts/OFL-noto-sans-jp.txt). Files: Fontsource v6 woff2\n"
-        "   subsets, pruned to the characters this page renders;\n"
-        "   glyphs outside the kept subsets fall back to system fonts.\n"
+        "   fonts/OFL-noto-sans-jp.txt). One true-subset woff2 per\n"
+        "   (family, weight), built with fontTools from the official\n"
+        "   full fonts (google/fonts) and subset to the characters\n"
+        "   this page renders + a recorded basic/UI set; glyphs\n"
+        "   outside the subset fall back to system fonts.\n"
         "   Re-run tools/build_fonts.py after items.json changes. */\n")
     (ASSETS / "fonts.css").write_text(
         header + "\n" + "\n".join(css_blocks) + "\n", encoding="utf-8")
     print(f"TOTAL: {total_files} woff2 files, {total_bytes} bytes "
-          f"({total_bytes / 1048576:.2f} MiB) -> assets/fonts/, assets/fonts.css")
+          f"({total_bytes / 1024:.1f} KiB) -> assets/fonts/, assets/fonts.css")
+    if failures:
+        print("FAIL: glyph coverage incomplete", file=sys.stderr)
+        return 1
     return 0
 
 
