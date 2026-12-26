@@ -25,14 +25,14 @@ Two full themes, switchable on the page, persisted in localStorage
 
 - **apple** (default when no theme is saved): dark, quiet,
   photo-led — bg `#101014`, surfaces `#17171c` / `#1e1e24`, ink
-  `#f5f5f7`, desaturated steel-blue accent `#8fb8dd`, floating
+  `#f5f5f7`, medium-blue accent `#2997ff`, floating
   glass toolbar + glass category nav (Liquid Glass functional
   layer only — see `../REPORT.md` §8/§10), scroll reveal and
   hover/press effects, display title 60px, feature radius 28px,
   entries radius 18px hairline (standard material, no glass),
   vibrancy-style text tiers (`--ink` / `--ink2` / `--ink3`).
 - **gafam**: the same structure in the light GAFAM synthesis —
-  bg `#f8f9fa`, accent `#0b57d0`, display title 54px, feature
+  bg `#f8f9fa`, accent `#0066cc`, display title 54px, feature
   radius 20px, entries radius 16px with Material elevation
   shadow, tonal tag chips, body 17px.
 

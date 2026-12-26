@@ -43,22 +43,23 @@ composite pairs):
 
 | Check | File | total | checked | unchecked | Floor | Reflex | verdict |
 |---|---|---|---|---|---|---|---|
-| Python | site/themes/gafam.css | 381 | 381 | 0 | 0 | 0 | PASS |
-| Python | site/themes/apple.css | 381 | 381 | 0 | 0 | 0 | PASS |
-| Python | site/assets/style.css (both themes in one file) | 423 | 423 | 0 | 0 | 0 | PASS |
-| TypeScript | site/themes/gafam.css | 381 | 381 | 0 | 0 | 0 | PASS |
-| TypeScript | site/themes/apple.css | 381 | 381 | 0 | 0 | 0 | PASS |
-| TypeScript | site/assets/style.css (both themes in one file) | 423 | 423 | 0 | 0 | 0 | PASS |
+| Python | site/themes/gafam.css | 386 | 386 | 0 | 0 | 0 | PASS |
+| Python | site/themes/apple.css | 386 | 386 | 0 | 0 | 0 | PASS |
+| Python | site/assets/style.css (both themes in one file) | 429 | 429 | 0 | 0 | 0 | PASS |
+| TypeScript | site/themes/gafam.css | 386 | 386 | 0 | 0 | 0 | PASS |
+| TypeScript | site/themes/apple.css | 386 | 386 | 0 | 0 | 0 | PASS |
+| TypeScript | site/assets/style.css (both themes in one file) | 429 | 429 | 0 | 0 | 0 | PASS |
 
 (Updated 2026-12-27 for the §10 from-scratch redesign: totals grew
 from 290/289/318 because the new composition adds declarations;
 both verifiers still agree exactly, Floor 0 / Reflex 0,
 unchecked=0. Updated again for §11: totals 381/381/423 and the
 manifest grew to 22 pairs; `assets/fonts.css` has since joined
-the checked set at total=1230, PASS — see §11; that fonts.css figure is superseded by the Phase 1.5 true-subset build, fonts.css total=20 — see §11 A4.)
+the checked set at total=1230, PASS — see §11; that fonts.css figure is superseded by the Phase 1.5 true-subset build, fonts.css total=20 — see §11 A4. Updated again for §12: totals 386/386/429 and the
+manifest grew to 26 pairs.)
 
 Python and TypeScript verifiers agree exactly on both themes.
-All 22 declared contrast pairs pass WCAG ≥4.5:1 (labelled WCAG, not
+All 26 declared contrast pairs pass WCAG ≥4.5:1 (labelled WCAG, not
 APCA) as part of the totals above.
 
 One real find during the build: a token named `--fs-h2` made the
@@ -205,7 +206,8 @@ new design in the apple theme.
   `items.json`, nothing invented); no card grid above the fold.
 - **Palette (apple/default).** bg `#101014`, surfaces `#17171c` /
   `#1e1e24`, ink `#f5f5f7`, secondary `#a7a7ad`, accent `#8fb8dd`
-  (desaturated steel blue), button `#33608c`. Colour-psychology
+  (desaturated steel blue), button `#33608c`. (Accent and button
+  values superseded 2026-12-27 — see §12.) Colour-psychology
   draft canon (`~/workspace/design-canon/color-psychology/CANON.md`,
   DRAFT, composition rule still PROPOSED/unruled — usage kept
   minimal and fully reversible, tokens only):
@@ -213,7 +215,11 @@ new design in the apple theme.
     — Valdez & Mehrabian 1994; Wilms & Oberfeld 2018): the UI
     chrome is kept near-achromatic and the accent deliberately
     desaturated, so arousal/colour comes from the photographs,
-    not the interface.
+    not the interface. **Superseded in part (2026-12-27, §12):**
+    the desaturated-accent application was overruled by Yasutaka
+    in favour of the Apple medium-blue precedent; the
+    near-achromatic chrome stays. CP-A1 itself, as a claim, is
+    unchanged.
   - **CP-A2** (brightness is the pleasure lever — same sources):
     text-bearing colours are kept at high brightness value (ink
     `#f5f5f7`, secondary `#a7a7ad` — both also pass WCAG ≥4.5:1 on
@@ -515,3 +521,74 @@ this subsection supersedes them.
   holds only the two OFL texts under `site/assets/fonts/`, and
   the local 205-file subset directories were replaced by the
   4 true-subset files (the 205 were never pushed).
+
+## 12. Accent correction — Apple medium blue on a simple neutral tone (2026-12-27)
+
+Direction from Yasutaka: he pointed at Apple's education store
+(apple.com/jp-edu/store) — a simple colour tone with a
+medium-saturation, medium-lightness light blue (水色) as the
+accent, a high-preference colour — and asked why that was not
+visible in this design. The §10 accent (desaturated steel blue,
+chosen under CP-A1) is overruled by the Apple precedent.
+
+- **Apple (dark, default) theme.** `--acc` `#8fb8dd`
+  (H208, S53%, L71%) → **`#2997ff`** (H209, S100%, L58%) —
+  Apple's own dark-background link/accent blue [source: Apple
+  HIG / Apple store link colours]. `--btn` `#33608c`
+  (H210, S47%, L37%) → `#2997ff`, so the theme carries ONE
+  accent hue; the second, darker blue is gone. The accent
+  propagates through the token only (no literal uses existed):
+  links (`.go`), category-nav active state, `:focus-visible`
+  ring, feature-panel accents (`.tag` sits on the tonal token,
+  unchanged), hero eyebrow, section index numbers (`.h2-idx`),
+  and the glass toolbar's accent-coloured elements.
+- **Gafam (light) theme.** `--acc` / `--btn` `#0b57d0`
+  (H217, S90%, L43%) → **`#0066cc`** (H210, S100%, L40%) —
+  Apple's light-background link blue, same hue family as the
+  dark theme's accent. The tonal chip (`#d3e3fd` / `#0842a0`)
+  is a tint step of the same blue hue, not a second hue, and
+  is unchanged.
+- **Colour-psychology bookkeeping.** Supporting basis:
+  **CP-B1** — "Blue is the safest default hue (preference)"
+  (Palmer & Schloss 2010, *PNAS*; Valdez & Mehrabian 1994) —
+  exists in the draft canon
+  (`~/workspace/design-canon/color-psychology/CANON.md`) at
+  **tier B (judgment-only, context-dependent)**; it supports
+  the choice but is not its basis. The basis is
+  [source: Apple precedent] + [judgment: Yasutaka's
+  direction]. The §10 application of **CP-A1** (deliberately
+  desaturated accent) is **superseded** by this direction —
+  recorded here and flagged in §10; CP-A1 as a claim is
+  unchanged, and its other application (near-achromatic
+  chrome) stays.
+- **Contrast (WCAG, labelled; measured, gate unmoved).**
+  `#2997ff` as text: on bg `#101014` **6.30**, on surface
+  `#17171c` **5.92**, on surface2 `#1e1e24` **5.50** — all
+  ≥4.5:1. Two failures found and fixed by usage, not by
+  moving the gate:
+  - White on `#2997ff` = **3.02:1** — used nowhere: in the
+    apple theme the pressed chip / theme-switch states use
+    ink/surface tokens (existing overrides), and the declared
+    on-accent pair is dark ink on the accent fill (**6.30:1**).
+  - Accent text on the glass toolbar (`.msg`, the margin
+    alert) over the worst-case backdrop: `#2997ff` on the
+    glass composite `#343437` = **4.12:1** (fail), and
+    `#0066cc` on the gafam glass composite `#e4e5e6` =
+    **4.41:1** (fail). Fix: a per-theme token `--acc-glass`,
+    a same-hue step adjusted for glass — apple `#66b5ff`
+    (H209, S100%, L70%) = **5.68:1** on the composite; gafam
+    `#0059b8` (H211, S100%, L36%) = **5.33:1**. `.msg` now
+    uses `var(--acc-glass)`; every other accent use keeps the
+    pure accent token.
+  The pair manifest grew 22 → 26 pairs; all 26 pass ≥4.5:1
+  (worst overall 4.80:1, an unchanged pair).
+- **Verification (actual runs).** Both verifiers PASS with
+  identical numbers: themes total=386 checked=386
+  unchecked=0, style.css total=429 checked=429 unchecked=0,
+  Floor 0 / Reflex 0 (§3 table updated). Self-tests:
+  Python 14/14, TS 11/11, planted 6/6. Margin literal scan:
+  violations=0 (no spacing declaration was touched — token
+  values only); `set_layout.py --page-margin 13` → exit 1,
+  files byte-identical. Content parity unchanged: 123 cards
+  (9 feature + 114 entries) / 9 sections / 99 `<img>`,
+  marble-only link (index.html untouched this round).

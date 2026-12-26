@@ -13,7 +13,7 @@
 /* GENERATED-LAYOUT-END */
 
 :root{
- --bg:#f8f9fa; --surface:#ffffff; --surface2:#eef1f4; --ink:#1f1f1f; --ink2:#5f6368; --ink3:#80868b; --acc:#0b57d0; --btn:#0b57d0; --on-acc:#ffffff; --tonal:#d3e3fd; --tonal-ink:#0842a0; --line:#dadce0; --glass:rgba(248,249,250,0.92); --blur:12px; --sat:150%; --glass-hi:inset 0 1px 0 rgba(255,255,255,0.5); --glass-hi-press:inset 0 1px 0 rgba(255,255,255,0.15); --font-sans:"Noto Sans JP",-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif; --font-display:"Noto Sans JP",-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif; --shadow:0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15); --shadow-head:0 1px 2px rgba(60,64,67,0.3); --shadow-seg:none; --shadow-glass:0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15); --shadow-glass-scrolled:0 4px 8px rgba(60,64,67,0.3), 0 8px 16px rgba(60,64,67,0.15); --shadow-lift:0 8px 16px rgba(60,64,67,0.25), 0 4px 8px rgba(60,64,67,0.15); --glass-fill:#ffffff; --fill2:#eef1f4; --radius-card:16px; --radius-sm:8px; --radius-feature:20px; --fs-body:17px; --fs-display:54px; --fs-feature:32px; --fs-title:34px; --fs-heading:24px; --fs-card:17px; --fs-sub:14px; --fs-meta:13px; --fs-chip:14px; --dur:165ms; --ease:cubic-bezier(0.2, 0, 0, 1); --ease-spring:cubic-bezier(0.2, 0, 0, 1);
+ --bg:#f8f9fa; --surface:#ffffff; --surface2:#eef1f4; --ink:#1f1f1f; --ink2:#5f6368; --ink3:#80868b; --acc:#0066cc; --btn:#0066cc; --on-acc:#ffffff; --acc-glass:#0059b8; --tonal:#d3e3fd; --tonal-ink:#0842a0; --line:#dadce0; --glass:rgba(248,249,250,0.92); --blur:12px; --sat:150%; --glass-hi:inset 0 1px 0 rgba(255,255,255,0.5); --glass-hi-press:inset 0 1px 0 rgba(255,255,255,0.15); --font-sans:"Noto Sans JP",-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif; --font-display:"Noto Sans JP",-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif; --shadow:0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15); --shadow-head:0 1px 2px rgba(60,64,67,0.3); --shadow-seg:none; --shadow-glass:0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15); --shadow-glass-scrolled:0 4px 8px rgba(60,64,67,0.3), 0 8px 16px rgba(60,64,67,0.15); --shadow-lift:0 8px 16px rgba(60,64,67,0.25), 0 4px 8px rgba(60,64,67,0.15); --glass-fill:#ffffff; --fill2:#eef1f4; --radius-card:16px; --radius-sm:8px; --radius-feature:20px; --fs-body:17px; --fs-display:54px; --fs-feature:32px; --fs-title:34px; --fs-heading:24px; --fs-card:17px; --fs-sub:14px; --fs-meta:13px; --fs-chip:14px; --dur:165ms; --ease:cubic-bezier(0.2, 0, 0, 1); --ease-spring:cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Blender Materials index — editorial photo index (2026-12-27,
@@ -57,7 +57,7 @@ body{margin:var(--space-0);font-family:var(--font-sans);background:var(--bg);col
 :root[data-theme="apple"] .themeswitch button[aria-pressed="true"]{background:var(--surface2);color:var(--ink);box-shadow:var(--shadow-seg)}
 .margin-setting{display:flex;flex-wrap:wrap;gap:var(--header-gap);align-items:center;font-size:var(--fs-chip)}
 .margin-setting input[type="number"]{width:96px;min-height:44px;padding:var(--space-8);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--glass-fill);color:var(--ink);font-size:var(--fs-chip)}
-.msg{color:var(--acc);font-size:var(--fs-meta)}
+.msg{color:var(--acc-glass);font-size:var(--fs-meta)}
 
 main{max-width:1080px;margin-inline:auto;padding:var(--space-48) var(--page-margin) var(--space-48)}
 
