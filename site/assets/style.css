@@ -31,7 +31,7 @@
  --tonal:#d3e3fd; --tonal-ink:#0842a0; --line:#dadce0;
  --glass:rgba(248,249,250,0.92); --blur:12px; --sat:150%;
  --glass-hi:inset 0 1px 0 rgba(255,255,255,0.5); --glass-hi-press:inset 0 1px 0 rgba(255,255,255,0.15);
- --font-sans:"Noto Sans JP",-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif; --font-display:"Noto Sans JP",-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif;
+ --font-sans:"BIZ UDPGothic",-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif; --font-display:"BIZ UDPGothic",-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif; --font-logo:"Cretino",serif;
  --shadow:0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
  --shadow-head:0 1px 2px rgba(60,64,67,0.3);
  --shadow-seg:none;
@@ -52,7 +52,7 @@
  --tonal:#1e1e24; --tonal-ink:#f5f5f7; --line:rgba(255,255,255,0.14);
  --glass:rgba(16,16,20,0.85); --blur:20px; --sat:180%;
  --glass-hi:inset 0 1px 0 rgba(255,255,255,0.14); --glass-hi-press:inset 0 1px 0 rgba(255,255,255,0.05);
- --font-sans:"Noto Sans JP",-apple-system,"Hiragino Sans",sans-serif; --font-display:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+ --font-sans:"BIZ UDPGothic",-apple-system,"Hiragino Sans",sans-serif; --font-display:"BIZ UDPGothic","Hiragino Sans",sans-serif; --font-logo:"Cretino",serif;
  --shadow:none;
  --shadow-head:0 12px 32px rgba(0,0,0,0.45);
  --shadow-seg:0 1px 3px rgba(0,0,0,0.4);
@@ -126,7 +126,13 @@ main{max-width:1080px;margin-inline:auto;padding:var(--space-48) var(--page-marg
    ambient-loop scale (NOT_FOUND), so these values are [judgment]. */
 .hero-aurora{position:absolute;inset:var(--space-0);z-index:-1;pointer-events:none;opacity:var(--aurora-op);background:radial-gradient(320px 320px at 12% 20%,var(--glow-1),transparent 70%),radial-gradient(300px 300px at 48% 8%,var(--glow-2),transparent 70%),radial-gradient(260px 260px at 78% 24%,var(--glow-3),transparent 70%),radial-gradient(200px 200px at 62% 62%,var(--glow-4),transparent 70%);animation:aurora-drift var(--dur-aurora) ease-in-out infinite alternate;will-change:transform}
 @keyframes aurora-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(var(--space-16),var(--space-8),0) scale(1.06)}}
-.eyebrow{color:var(--acc);font-size:var(--fs-meta);font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin:var(--space-0) var(--space-0) var(--space-16)}
+/* Eyebrow = the logo wordmark (adopted 2026-12-27): Cretino, a
+   CC0 swash script (Latin only, one weight). Script letterforms
+   carry their own capitals, so the old small-caps treatment
+   (uppercase + wide tracking) is dropped for this line; size steps
+   up to the heading token so the swashes read as a logo, not a
+   label. Japanese text never takes this font (no CJK glyphs). */
+.eyebrow{font-family:var(--font-logo);color:var(--acc);font-size:var(--fs-heading);font-weight:400;letter-spacing:0.02em;margin:var(--space-0) var(--space-0) var(--space-16)}
 .display{font-family:var(--font-display);font-size:var(--fs-display);line-height:1.2;letter-spacing:0.03em;font-weight:700;font-feature-settings:"palt";margin:var(--space-0)}
 /* Gradient-clipped display type — apple (dark) theme only: the four
    glow colours on the light gafam background cannot hold large-text

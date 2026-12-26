@@ -92,8 +92,8 @@ doc = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>素材個別ページ 索引 — GAFAM Design worked example</title>
-<link rel="stylesheet" href="assets/style.css?v=20261227-glow1">
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css?v=20261227-font2">
+<link rel="stylesheet" href="assets/fonts.css?v=20261227-font2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="glass-refract" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="4" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>

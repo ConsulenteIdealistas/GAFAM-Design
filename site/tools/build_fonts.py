@@ -1,53 +1,57 @@
 #!/usr/bin/env python3
 """build_fonts.py — self-host the site's webfonts as true subsets.
 
-Fonts (both SIL Open Font License 1.1; licence verified from the
-google/fonts repository metadata + OFL.txt — see ../../REPORT.md
-section 11):
-  - "Noto Serif JP" 700 — display serif (hero / feature / headings,
-    apple theme via --font-display)
-  - "Noto Sans JP" 400/600/700 — body / UI sans (both themes)
+Fonts:
+  - "BIZ UDPGothic" 400/700 — the site's Japanese font (body / UI /
+    display, both themes via --font-sans and --font-display).
+    SIL Open Font License 1.1 (Morisawa; licence verified from the
+    google/fonts repository metadata + OFL.txt). Adopted
+    2026-12-27 by the owner over GenJyuu Gothic, Chiron Hei HK and
+    Sawarabi Gothic. The font ships only 400/700, so the site's 600
+    requests are mapped to the 700 file by an explicit @font-face
+    (see fonts.css generation below).
+  - "Cretino" 400 — logo wordmark only (Latin; hero eyebrow).
+    CC0 / public domain (Ray Larabie / Typodermic Fonts; licence
+    text inside the author's distribution archive, written out as
+    fonts/CC0-cretino.txt). Adopted 2026-12-27 by the owner.
 
-Method (supersedes the Fontsource subset-intersection build of
-2026-12-27, which produced 205 woff2 files / 2,543,268 bytes —
-impractical to upload through the GitHub web UI):
-  1. Download the official full variable fonts from the google/fonts
-     repository (cached under tools/.font-src-cache/, not shipped):
-       NotoSansJP[wght].ttf
-         https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf
-       NotoSerifJP[wght].ttf
-         https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/NotoSerifJP%5Bwght%5D.ttf
-  2. Pin the wght axis at the needed weight
-     (fontTools.varLib.instancer).
-  3. Subset with fontTools (pyftsubset engine) to the required
+Method:
+  1. Download the official full fonts (cached under
+     tools/.font-src-cache/, not shipped):
+       BIZ UDPGothic — static TTFs from the google/fonts repository
+         ofl/bizudpgothic/BIZUDPGothic-Regular.ttf / -Bold.ttf
+       Cretino — the author's dafont distribution zip.
+  2. Subset with fontTools (pyftsubset engine) to the required
      character set and save as woff2 — exactly ONE file per
-     (family, weight): 4 files total.
+     (family, weight).
 
-Required character set, per role:
-  - the measured page set (same extraction as the previous build:
-    sans = all text rendered by index.html; serif = text of
-    .display / .feat-name / .h2-name + "No.0123456789 ")
+Required character set:
+  - the measured page set (same extraction as before: all text
+    rendered by index.html; the display classes .display /
+    .feat-name / .h2-name are part of it)
   - UNION a recorded basic set: ASCII printable (U+0020-U+007E),
     Japanese punctuation (see BASIC_EXTRA below), full-width
     space U+3000, full-width tilde U+FF5E
   - UNION the characters used by the site's UI strings (string
-    literals in src/app.ts; index.html text is already in the page
-    sets)
+    literals in src/app.ts; index.html text is already in the
+    page set)
 
 After subsetting, every output file is verified with fontTools:
 each required character for its role must have a glyph in the
 file's cmap. The check prints total/checked/unchecked and the
 build FAILS (exit 1) if any glyph is missing.
 
-The OFL texts (from the google/fonts repository) are written next
+The OFL text (from the google/fonts repository) is written next
 to the files, as OFL redistribution requires the licence to
 accompany the fonts. Characters outside the subset fall back to
 the system fonts in the CSS stacks — re-run this script after
 items.json changes to refresh coverage.
 
 Outputs: assets/fonts/<family-id>/<family-id>-<weight>.woff2,
-assets/fonts/OFL-*.txt, assets/fonts.css (one @font-face per
-family/weight, font-display: swap, local relative URLs).
+assets/fonts/OFL-*.txt, assets/fonts/CC0-cretino.txt,
+assets/fonts.css (one @font-face per family/weight, plus the
+600->700 mapping face for BIZ UDPGothic, font-display: swap,
+local relative URLs).
 """
 import html as htmlmod
 import re
@@ -62,21 +66,12 @@ FONTS_DIR = ASSETS / "fonts"
 CACHE = HERE / ".font-src-cache"
 UA = {"User-Agent": "gafam-design-build-fonts/2.0"}
 
-FAMILIES = [
-    # (file id, css family name, weights, char-set kind, source url)
-    ("noto-serif-jp", "Noto Serif JP", [700], "serif",
-     "https://raw.githubusercontent.com/google/fonts/main/ofl/"
-     "notoserifjp/NotoSerifJP%5Bwght%5D.ttf"),
-    ("noto-sans-jp", "Noto Sans JP", [400, 600, 700], "sans",
-     "https://raw.githubusercontent.com/google/fonts/main/ofl/"
-     "notosansjp/NotoSansJP%5Bwght%5D.ttf"),
-]
-OFL_URLS = {
-    "OFL-noto-serif-jp.txt":
-        "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/OFL.txt",
-    "OFL-noto-sans-jp.txt":
-        "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt",
+GF = "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/"
+BIZ_SOURCES = {  # weight -> (source filename, url)
+    400: ("BIZUDPGothic-Regular.ttf", GF + "BIZUDPGothic-Regular.ttf"),
+    700: ("BIZUDPGothic-Bold.ttf", GF + "BIZUDPGothic-Bold.ttf"),
 }
+BIZ_OFL_URL = GF + "OFL.txt"
 
 # Recorded basic set beyond ASCII printable:
 # U+30FB KATAKANA MIDDLE DOT, U+3001 IDEOGRAPHIC COMMA,
@@ -103,18 +98,10 @@ def strip_tags(fragment):
     return htmlmod.unescape(re.sub(r"<[^>]+>", "", fragment))
 
 
-def char_sets(index_html):
-    """(sans set, serif set) of characters rendered by index.html."""
+def page_chars(index_html):
+    """All characters rendered by index.html (body text)."""
     body = re.search(r"<body>(.*)</body>", index_html, flags=re.S).group(1)
-    sans = set(strip_tags(body))
-    serif = set()
-    for cls in ("display", "feat-name", "h2-name"):
-        for m in re.finditer(r'class="[^"]*\b' + cls + r'\b[^"]*"[^>]*>(.*?)</',
-                             body, flags=re.S):
-            serif |= set(strip_tags(m.group(1)))
-    # letters/digits/punct used by serif-styled numerals and labels
-    serif |= set("No.0123456789 ")
-    return sans, serif
+    return set(strip_tags(body))
 
 
 def ui_chars():
@@ -126,14 +113,9 @@ def ui_chars():
     return chars
 
 
-def subset_font(src_path, weight, chars, out_path):
-    """Pin wght, subset to chars, save woff2; return byte size."""
+def subset_font(src_path, chars, out_path):
+    """Subset a static font, save woff2."""
     from fontTools import subset
-    from fontTools.ttLib import TTFont
-    from fontTools.varLib.instancer import instantiateVariableFont
-
-    font = TTFont(str(src_path))
-    instantiateVariableFont(font, {"wght": weight}, inplace=True)
     opts = subset.Options(
         flavor="woff2",
         layout_features=["*"],
@@ -144,6 +126,8 @@ def subset_font(src_path, weight, chars, out_path):
     )
     ss = subset.Subsetter(options=opts)
     ss.populate(text="".join(sorted(chars)))
+    from fontTools.ttLib import TTFont
+    font = TTFont(str(src_path))
     ss.subset(font)
     font.save(str(out_path))
     return out_path.stat().st_size
@@ -160,26 +144,18 @@ def check_coverage(path, required):
 
 def main():
     index_html = (SITE / "index.html").read_text(encoding="utf-8")
-    page_sans, page_serif = char_sets(index_html)
+    page = page_chars(index_html)
     ui = ui_chars()
-    common = BASIC | ui
     # Control characters (newline/tab from HTML formatting and
     # app.ts template literals) are layout, not rendered glyphs —
     # no font maps them in its cmap, so they are excluded from the
     # required set (and counted here, not silently dropped).
-    def renderable(chars):
-        kept = {c for c in chars if 0x20 <= ord(c) and not 0x7F <= ord(c) <= 0x9F}
-        return kept, len(chars) - len(kept)
-
-    sans_req, dropped_s = renderable(page_sans | common)
-    serif_req, dropped_r = renderable(page_serif | common)
-    required = {"sans": sans_req, "serif": serif_req}
-    print(f"control chars excluded (not glyphs): "
-          f"sans={dropped_s} serif={dropped_r}")
-    print(f"page chars: sans={len(page_sans)} serif={len(page_serif)}")
-    print(f"basic set={len(BASIC)} ui chars (app.ts literals)={len(ui)}")
-    print(f"required: sans={len(required['sans'])} "
-          f"serif={len(required['serif'])}")
+    raw = page | BASIC | ui
+    req = {c for c in raw if 0x20 <= ord(c) and not 0x7F <= ord(c) <= 0x9F}
+    print(f"control chars excluded (not glyphs): {len(raw) - len(req)}")
+    print(f"page chars={len(page)} basic set={len(BASIC)} "
+          f"ui chars (app.ts literals)={len(ui)}")
+    print(f"required (BIZ UDPGothic, all roles): {len(req)}")
 
     CACHE.mkdir(exist_ok=True)
     FONTS_DIR.mkdir(exist_ok=True)
@@ -187,53 +163,110 @@ def main():
     total_bytes = 0
     total_files = 0
     failures = 0
-    for fid, fname, weights, kind, url in FAMILIES:
-        src_name = (url.rsplit("/", 1)[1]
-                    .replace("%5B", "[").replace("%5D", "]"))
+
+    # --- BIZ UDPGothic 400/700 ---
+    fid, fname = "biz-udpgothic", "BIZ UDPGothic"
+    fam_dir = FONTS_DIR / fid
+    fam_dir.mkdir(exist_ok=True)
+    for old in fam_dir.glob("*.woff2"):
+        old.unlink()
+    for weight, (src_name, url) in sorted(BIZ_SOURCES.items()):
         src_path = CACHE / src_name
         if not src_path.exists():
             src_path.write_bytes(fetch(url))
             print(f"downloaded source: {src_name} "
                   f"({src_path.stat().st_size} bytes)")
-        fam_dir = FONTS_DIR / fid
-        fam_dir.mkdir(exist_ok=True)
-        # drop the previous build's many-small-subsets files
-        for old in fam_dir.glob("*.woff2"):
-            old.unlink()
-        chars = required[kind]
-        for weight in weights:
-            out_name = f"{fid}-{weight}.woff2"
-            out_path = fam_dir / out_name
-            size = subset_font(src_path, weight, chars, out_path)
-            total, checked, missing = check_coverage(out_path, chars)
-            status = "OK" if not missing else "MISSING: " + "".join(missing)
-            print(f"{out_name}: {size} bytes; cmap coverage "
-                  f"total={total} checked={checked} "
-                  f"unchecked={total - checked} [{status}]")
-            if missing:
-                failures += 1
-            total_bytes += size
-            total_files += 1
-            css_blocks.append(
-                "@font-face{\n"
-                f" font-family:\"{fname}\";\n"
-                " font-style:normal;\n"
-                f" font-weight:{weight};\n"
-                " font-display:swap;\n"
-                f" src:url(\"fonts/{fid}/{out_name}\") format(\"woff2\");\n"
-                "}")
+        out_name = f"{fid}-{weight}.woff2"
+        out_path = fam_dir / out_name
+        size = subset_font(src_path, req, out_path)
+        total, checked, missing = check_coverage(out_path, req)
+        status = "OK" if not missing else "MISSING: " + "".join(missing)
+        print(f"{out_name}: {size} bytes; cmap coverage "
+              f"total={total} checked={checked} "
+              f"unchecked={total - checked} [{status}]")
+        if missing:
+            failures += 1
+        total_bytes += size
+        total_files += 1
+        css_blocks.append(
+            "@font-face{\n"
+            f" font-family:\"{fname}\";\n"
+            " font-style:normal;\n"
+            f" font-weight:{weight};\n"
+            " font-display:swap;\n"
+            f" src:url(\"fonts/{fid}/{out_name}\") format(\"woff2\");\n"
+            "}")
+    # The font ships no 600; map the site's 600 requests to the
+    # 700 file explicitly instead of relying on browser synthesis.
+    css_blocks.append(
+        "@font-face{\n"
+        " font-family:\"BIZ UDPGothic\";\n"
+        " font-style:normal;\n"
+        " font-weight:600;\n"
+        " font-display:swap;\n"
+        " src:url(\"fonts/biz-udpgothic/biz-udpgothic-700.woff2\")"
+        " format(\"woff2\");\n"
+        "}")
+    (FONTS_DIR / "OFL-biz-udpgothic.txt").write_bytes(fetch(BIZ_OFL_URL))
+    print("licence written: assets/fonts/OFL-biz-udpgothic.txt")
 
-    for name, ofl_url in OFL_URLS.items():
-        (FONTS_DIR / name).write_bytes(fetch(ofl_url))
-        print(f"licence written: assets/fonts/{name}")
+    # --- Cretino — static OTF in a zip archive (the author's
+    # dafont distribution). Logo role only: ASCII printable + the
+    # hero eyebrow string, intersected with the source cmap;
+    # characters the font does not carry are counted and printed,
+    # not dropped silently (they fall back to the CSS stack).
+    import zipfile
+    zip_path = CACHE / "cretino.zip"
+    if not zip_path.exists():
+        zip_path.write_bytes(fetch("https://dl.dafont.com/dl/?f=cretino"))
+        print(f"downloaded source: cretino.zip ({zip_path.stat().st_size} bytes)")
+    with zipfile.ZipFile(zip_path) as z:
+        otf_path = CACHE / "Cretino.otf"
+        otf_path.write_bytes(z.read("Cretino.otf"))
+        (FONTS_DIR / "CC0-cretino.txt").write_text(
+            z.read("License.txt").decode("cp1252"), encoding="utf-8")
+    print("licence written: assets/fonts/CC0-cretino.txt")
+    from fontTools.ttLib import TTFont as _TTFont
+    src_cmap = _TTFont(str(otf_path)).getBestCmap()
+    wanted = {chr(cp) for cp in range(0x20, 0x7F)} | set("Blender Materials — Index")
+    logo_req = {c for c in wanted if ord(c) in src_cmap}
+    not_in_font = wanted - logo_req
+    print(f"cretino: wanted={len(wanted)} in-cmap={len(logo_req)} "
+          f"not-in-font={len(not_in_font)} ({''.join(sorted(not_in_font))})")
+    fam_dir = FONTS_DIR / "cretino"
+    fam_dir.mkdir(exist_ok=True)
+    for old in fam_dir.glob("*.woff2"):
+        old.unlink()
+    out_path = fam_dir / "cretino-400.woff2"
+    size = subset_font(otf_path, logo_req, out_path)
+    total, checked, missing = check_coverage(out_path, logo_req)
+    status = "OK" if not missing else "MISSING: " + "".join(missing)
+    print(f"cretino-400.woff2: {size} bytes; cmap coverage "
+          f"total={total} checked={checked} "
+          f"unchecked={total - checked} [{status}]")
+    if missing:
+        failures += 1
+    total_bytes += size
+    total_files += 1
+    css_blocks.append(
+        "@font-face{\n"
+        " font-family:\"Cretino\";\n"
+        " font-style:normal;\n"
+        " font-weight:400;\n"
+        " font-display:swap;\n"
+        " src:url(\"fonts/cretino/cretino-400.woff2\") format(\"woff2\");\n"
+        "}")
 
     header = (
         "/* Self-hosted webfonts — generated by tools/build_fonts.py.\n"
-        "   Noto Serif JP / Noto Sans JP, SIL Open Font License 1.1\n"
-        "   (licence texts: fonts/OFL-noto-serif-jp.txt,\n"
-        "   fonts/OFL-noto-sans-jp.txt). One true-subset woff2 per\n"
-        "   (family, weight), built with fontTools from the official\n"
-        "   full fonts (google/fonts) and subset to the characters\n"
+        "   BIZ UDPGothic (Japanese: body / UI / display), SIL Open\n"
+        "   Font License 1.1 (licence text:\n"
+        "   fonts/OFL-biz-udpgothic.txt); the font ships 400/700\n"
+        "   only, so weight 600 is mapped to the 700 file by an\n"
+        "   explicit @font-face above. Cretino (logo only), CC0 /\n"
+        "   public domain (fonts/CC0-cretino.txt). One true-subset\n"
+        "   woff2 per (family, weight), built with fontTools from\n"
+        "   the official full fonts and subset to the characters\n"
         "   this page renders + a recorded basic/UI set; glyphs\n"
         "   outside the subset fall back to system fonts.\n"
         "   Re-run tools/build_fonts.py after items.json changes. */\n")
